@@ -1,0 +1,1618 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Dr. Roadmap — v0.3 (Converging Web & Field Notes)",
+  "projectGoal": "Build an interactive multi-branch converging DAG roadmap inside Antigravity with crash-safe disk persistence.",
+  "nodes": [
+    {
+      "id": "T1.1",
+      "title": "Initialize TypeScript Project",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Set up package.json and strict TypeScript config using permissive open-source tools.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "NodeNext ESM TypeScript build",
+        "interfaces": "npm scripts: build, typecheck, test",
+        "files": [
+          "dr-roadmap-mcp/package.json",
+          "dr-roadmap-mcp/tsconfig.json"
+        ],
+        "sanityCheck": "npm run typecheck"
+      },
+      "checkpointMeta": null,
+      "createdAt": "2026-12-07T08:59:22.579Z",
+      "updatedAt": "2026-12-07T09:04:02.395Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T1.2",
+      "title": "Core Schema & DAG Validation",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Prevent circular arrows, track MVP blockers, and enforce Yellow-flag confirmation rules.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Zero-dependency portable TypeScript modules",
+        "interfaces": "RoadmapGraph, validateDag, getMvpAnalysis, buildHandoffPacket",
+        "files": [
+          "dr-roadmap-mcp/core/schema.ts",
+          "dr-roadmap-mcp/core/dag.ts"
+        ],
+        "sanityCheck": "npm test"
+      },
+      "checkpointMeta": null,
+      "createdAt": "2026-12-07T08:59:22.586Z",
+      "updatedAt": "2026-12-07T09:04:02.395Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T1.3",
+      "title": "Crash-Safe Storage & Archiving",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Save every node and position atomically to .dr-roadmap/ and archive completed milestones.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Atomic sibling temp-file write + Windows rename retry",
+        "interfaces": "RoadmapStore",
+        "files": [
+          "dr-roadmap-mcp/core/store.ts"
+        ],
+        "sanityCheck": "npm test"
+      },
+      "checkpointMeta": null,
+      "createdAt": "2026-12-07T08:59:22.593Z",
+      "updatedAt": "2026-12-07T09:04:02.395Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "CP1",
+      "title": "Checkpoint 1: Core Engine Verified",
+      "nodeType": "checkpoint",
+      "lifecycle": "committed",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Verify DAG cycle prevention, crash-safe file persistence, Ghost nodes, and archiving.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": null,
+      "checkpointMeta": {
+        "clusterNodeIds": [
+          "T1.1",
+          "T1.2",
+          "T1.3"
+        ],
+        "acceptanceCriteria": "Automated unit tests pass and sample .dr-roadmap/ graph reloads cleanly from disk.",
+        "userVerified": true,
+        "collapsed": true,
+        "milestoneSummary": "Cluster 1 verified: portable schema, DAG cycle prevention, MVP reachability, and Windows-safe atomic storage + checkpoint archiving operational.",
+        "archivedAt": "2026-12-07T09:04:02.395Z"
+      },
+      "createdAt": "2026-12-07T08:59:22.602Z",
+      "updatedAt": "2026-12-11T00:47:22.634Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T2.1",
+      "title": "MCP Server & Tools",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Expose local tools so Antigravity can read, update, and display the roadmap in Side Pane and Full-Page views.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": null,
+      "checkpointMeta": null,
+      "createdAt": "2026-12-07T08:59:22.612Z",
+      "updatedAt": "2026-12-07T09:21:50.604Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T2.2",
+      "title": "Antigravity UI Bridge",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Connect UI buttons (like Discuss with AI) to Antigravity chat with a Full-Page queue fallback.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": null,
+      "checkpointMeta": null,
+      "createdAt": "2026-12-07T08:59:22.624Z",
+      "updatedAt": "2026-12-07T09:21:50.604Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T2.3",
+      "title": "Local Plugin & Rules Skill Bundle",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Register the local dr-roadmap plugin and bundle Rules of Engagement so every new chat knows the workflow.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": null,
+      "checkpointMeta": null,
+      "createdAt": "2026-12-07T08:59:22.637Z",
+      "updatedAt": "2026-12-07T09:21:50.604Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "CP2",
+      "title": "Checkpoint 2: Live Antigravity Connection",
+      "nodeType": "checkpoint",
+      "lifecycle": "committed",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Verify the Dr. Roadmap plugin opens inside Antigravity Side Pane & Full-Page tabs and saves changes to disk.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": null,
+      "checkpointMeta": {
+        "clusterNodeIds": [
+          "T2.1",
+          "T2.2",
+          "T2.3"
+        ],
+        "acceptanceCriteria": "Side pane & full-page views render and round-trip an edit to .dr-roadmap/graph.json.",
+        "userVerified": true,
+        "collapsed": true,
+        "milestoneSummary": "Cluster 2 verified: dr-roadmap_roadmap MCP server, 16 tools, aux_pane + global entrypoints, portable host bridge, and local plugin + Rules of Engagement skill active in Antigravity.",
+        "archivedAt": "2026-12-07T09:21:50.604Z"
+      },
+      "createdAt": "2026-12-07T08:59:22.652Z",
+      "updatedAt": "2026-12-11T00:47:25.427Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T3.1",
+      "title": "Obsidian-Style Directional Graph Canvas",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Interactive Obsidian-dark graph with directional arrows, Red/Yellow/Green status rings, MVP highlight badges, dashed Ghost nodes, saved positions, and Dagre Auto-Arrange.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": "opt-reactflow",
+      "suggestedResolution": null,
+      "proposedOptions": [
+        {
+          "id": "opt-reactflow",
+          "title": "Option A: React Flow + Dagre Hybrid Canvas",
+          "summary": "React + @xyflow/react (React Flow) + @dagrejs/dagre left-to-right auto-arrange.",
+          "pros": [
+            "Rich custom node cards & collapsible milestone groups",
+            "Clean directional arrows & MiniMap",
+            "Same TypeScript stack as server"
+          ],
+          "cons": [
+            "Requires Node.js runtime"
+          ],
+          "compromises": [
+            "Uses JS/TS ecosystem rather than Python"
+          ]
+        }
+      ],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Portable React Flow canvas with folded milestone edge remapping",
+        "interfaces": "GraphCanvasProps, buildFoldedGraphView, computeDagrePositions",
+        "files": [
+          "dr-roadmap-mcp/core/ui/GraphCanvas.tsx",
+          "dr-roadmap-mcp/core/ui/RoadmapNodeCard.tsx",
+          "dr-roadmap-mcp/core/ui/layout.ts"
+        ],
+        "sanityCheck": "npm test"
+      },
+      "checkpointMeta": null,
+      "createdAt": "2026-12-07T08:59:22.668Z",
+      "updatedAt": "2026-12-09T02:34:41.915Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T3.2",
+      "title": "Briefing Card & Concept Intake UI",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Progressive single-column Briefing Card drawer (Stakes & Blockers -> Proposed Options -> Collapsed Edit/Technical Layers), Ghost Concept Intake popover, and downstream-safe Clear/Park modal.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": "opt-briefing-card",
+      "suggestedResolution": null,
+      "proposedOptions": [
+        {
+          "id": "opt-briefing-card",
+          "title": "Option 1: Progressive Briefing Card",
+          "summary": "Single-column progressive Briefing Card drawer.",
+          "pros": [
+            "Fits both Side Pane and Full-Page tabs cleanly",
+            "Forces reading stakes/blockers before picking options",
+            "Hides technical specs behind collapsed accordion by default"
+          ],
+          "cons": [
+            "Not side-by-side in narrow side pane (parked for v2 full-page responsive view)"
+          ],
+          "compromises": [
+            "Vertical scrolling when comparing 3 long options in narrow side pane"
+          ]
+        }
+      ],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Portable React drawer decoupled via RoadmapHostBridge",
+        "interfaces": "BriefingCardProps, RoadmapAppProps",
+        "files": [
+          "dr-roadmap-mcp/core/ui/BriefingCard.tsx",
+          "dr-roadmap-mcp/core/ui/RoadmapApp.tsx"
+        ],
+        "sanityCheck": "npm test"
+      },
+      "checkpointMeta": null,
+      "createdAt": "2026-12-07T08:59:22.686Z",
+      "updatedAt": "2026-12-09T02:34:41.915Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "CP3",
+      "title": "Checkpoint 3: Full Step 1 Demo",
+      "nodeType": "checkpoint",
+      "lifecycle": "committed",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Final Step 1 interactive verification inside Antigravity Side Pane and Full-Page views.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": null,
+      "checkpointMeta": {
+        "clusterNodeIds": [
+          "T3.1",
+          "T3.2"
+        ],
+        "acceptanceCriteria": "User tests clicking nodes, submitting/clearing a Ghost concept, confirming a Yellow flag, expanding/collapsing CP1 or CP2, and verifying crash/new-chat persistence.",
+        "userVerified": true,
+        "collapsed": true,
+        "milestoneSummary": "Step 1 complete & user-verified: interactive React Flow DAG canvas, Briefing Card drawer, Ghost concept intake, Yellow-flag confirmation, and crash/reboot persistence operational in Antigravity.",
+        "archivedAt": "2026-12-09T02:34:41.915Z"
+      },
+      "createdAt": "2026-12-07T08:59:22.706Z",
+      "updatedAt": "2026-12-11T00:47:28.058Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T4.1",
+      "title": "Extended Schema & Patch Ripple",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Add buildState highlights, Bug/Patch nodes, modify-existing handoffs, and downstream re-test ripple.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Implemented module",
+        "interfaces": "Module exports",
+        "files": [
+          "dr-roadmap-mcp/core/schema.ts",
+          "dr-roadmap-mcp/core/dag.ts",
+          "dr-roadmap-mcp/core/store.ts"
+        ]
+      },
+      "checkpointMeta": null,
+      "createdAt": "2026-12-09T03:16:41.606Z",
+      "updatedAt": "2026-12-09T03:38:18.325Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T4.2",
+      "title": "Live In-Vault Obsidian Mirror",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Mirror Roadmap Index, Platform Constraints, Decisions, Parking Lot, and Nodes into .obsidian without touching brainstorm notes.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Implemented module",
+        "interfaces": "Module exports",
+        "files": [
+          "dr-roadmap-mcp/core/obsidianMirror.ts"
+        ]
+      },
+      "checkpointMeta": null,
+      "createdAt": "2026-12-09T03:16:41.620Z",
+      "updatedAt": "2026-12-09T03:38:18.325Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T4.3",
+      "title": "Automatic Checkpoint Git Snapshots",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Save quiet background Git restore points at approved Checkpoints so bad edits can be rolled back safely.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Implemented module",
+        "interfaces": "Module exports",
+        "files": [
+          "dr-roadmap-mcp/core/gitSnapshots.ts"
+        ]
+      },
+      "checkpointMeta": null,
+      "createdAt": "2026-12-09T03:16:41.634Z",
+      "updatedAt": "2026-12-09T03:38:18.325Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "CP4",
+      "title": "Checkpoint 4: Core Editor & Mirror Verified",
+      "nodeType": "checkpoint",
+      "lifecycle": "committed",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Verify Patch ripple, non-destructive Obsidian mirror, and Git checkpoint rollback.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": null,
+      "checkpointMeta": {
+        "clusterNodeIds": [
+          "T4.1",
+          "T4.2",
+          "T4.3"
+        ],
+        "acceptanceCriteria": "Unit tests pass for patch ripple, Obsidian mirror, and Git snapshot/rollback.",
+        "userVerified": true,
+        "collapsed": true,
+        "milestoneSummary": "Cluster 4 verified: buildState spotlights, Bug/Patch ripple, non-destructive Obsidian mirror, and background Git restore points operational.",
+        "archivedAt": "2026-12-09T03:38:18.325Z",
+        "gitCommitHash": "10c827fbfe7c3ae613381cce4d64d04d5a30c78f",
+        "gitTagName": "dr-roadmap/cp/CP4"
+      },
+      "createdAt": "2026-12-09T03:16:41.647Z",
+      "updatedAt": "2026-12-09T03:38:18.325Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T5.1",
+      "title": "Step 2 MCP Tools & Workspace Auto-Detect",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Add Obsidian scan, platform constraints, dual-trigger milestone build, bug patch creation, and rollback tools.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Implemented module",
+        "interfaces": "Module exports",
+        "files": [
+          "dr-roadmap-mcp/server/workspaceState.ts",
+          "dr-roadmap-mcp/server/tools.ts"
+        ]
+      },
+      "checkpointMeta": null,
+      "createdAt": "2026-12-09T03:16:41.661Z",
+      "updatedAt": "2026-12-09T03:51:43.223Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T5.2",
+      "title": "Direct File-Open Bridge",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Enable one-click Open File in Editor inside Antigravity via toggle-aux-pane.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Implemented module",
+        "interfaces": "Module exports",
+        "files": [
+          "dr-roadmap-mcp/bridge/hostBridge.ts",
+          "dr-roadmap-mcp/bridge/mcpAppBridge.ts"
+        ]
+      },
+      "checkpointMeta": null,
+      "createdAt": "2026-12-09T03:16:41.676Z",
+      "updatedAt": "2026-12-09T03:51:43.223Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T5.3",
+      "title": "Upgraded Rules & Platform Research Skill",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Teach every new chat Phase 0 Obsidian discovery, Target-Platform Research Gate, and Symptom Triage.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Implemented module",
+        "interfaces": "Module exports",
+        "files": [
+          "dr-roadmap-mcp/plugin-bundle/plugin.json",
+          "dr-roadmap-mcp/plugin-bundle/skills/dr-roadmap/SKILL.md"
+        ]
+      },
+      "checkpointMeta": null,
+      "createdAt": "2026-12-09T03:16:41.692Z",
+      "updatedAt": "2026-12-09T03:51:43.223Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "CP5",
+      "title": "Checkpoint 5: Live Step 2 Tools Connected",
+      "nodeType": "checkpoint",
+      "lifecycle": "committed",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Verify all new Step 2 MCP tools and file-open bridge round-trip cleanly.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": null,
+      "checkpointMeta": {
+        "clusterNodeIds": [
+          "T5.1",
+          "T5.2",
+          "T5.3"
+        ],
+        "acceptanceCriteria": "MCP client/server protocol tests pass for all Step 2 tools.",
+        "userVerified": true,
+        "collapsed": true,
+        "milestoneSummary": "Cluster 5 verified: all Step 2 MCP tools, workspace auto-detection, direct Antigravity file-open bridge, and upgraded dr-roadmap v0.2.0 skill active.",
+        "archivedAt": "2026-12-09T03:51:43.223Z",
+        "gitCommitHash": "efe248940b088de4a1b1b84916da53d22276145e",
+        "gitTagName": "dr-roadmap/cp/CP5"
+      },
+      "createdAt": "2026-12-09T03:16:41.712Z",
+      "updatedAt": "2026-12-09T03:51:43.223Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T6.1",
+      "title": "Blank-Canvas Welcome & Project Switcher",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Top-bar folder switcher + Welcome screen listing freeform Obsidian notes with Analyze & Start Q&A button.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Blank-canvas WelcomeOverlay + Top-bar Project Switcher popover",
+        "interfaces": "WelcomeOverlayProps, switchWorkspace",
+        "files": [
+          "dr-roadmap-mcp/core/ui/WelcomeOverlay.tsx",
+          "dr-roadmap-mcp/core/ui/RoadmapApp.tsx"
+        ],
+        "sanityCheck": "npm test"
+      },
+      "checkpointMeta": null,
+      "createdAt": "2026-12-09T03:16:41.732Z",
+      "updatedAt": "2026-12-10T23:23:32.542Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T6.2",
+      "title": "Spotlight Highlights & Build Button",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Pulsing blue spotlight for active coding, warm gold spotlight for tests, and Build This Milestone button.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "CSS keyframe spotlight rings + animated incoming edges + dual-trigger build button",
+        "interfaces": "canTriggerCheckpointBuild, triggerMilestoneBuild",
+        "files": [
+          "dr-roadmap-mcp/core/ui/RoadmapNodeCard.tsx",
+          "dr-roadmap-mcp/core/ui/GraphCanvas.tsx",
+          "dr-roadmap-mcp/core/ui/roadmap.css"
+        ],
+        "sanityCheck": "npm test"
+      },
+      "checkpointMeta": null,
+      "createdAt": "2026-12-09T03:16:41.753Z",
+      "updatedAt": "2026-12-10T23:23:32.542Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T6.3",
+      "title": "Symptom Finder, Patch Cards & File Links",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "Report Bug / Find Feature intake, visual Bug/Patch nodes, clickable code links, and Checkpoint Restore UI.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Symptom Finder popover + Patch callout + toggle-aux-pane file chips + Git restore UI",
+        "interfaces": "reportSymptomToAI, openFileInEditor, rollbackToCheckpoint",
+        "files": [
+          "dr-roadmap-mcp/core/ui/BriefingCard.tsx",
+          "dr-roadmap-mcp/bridge/mcpAppBridge.ts"
+        ],
+        "sanityCheck": "npm test"
+      },
+      "checkpointMeta": null,
+      "createdAt": "2026-12-09T03:16:41.776Z",
+      "updatedAt": "2026-12-10T23:23:32.542Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "CP6",
+      "title": "Checkpoint 6: Full Step 2 Demo (Ready for DF Mod)",
+      "nodeType": "checkpoint",
+      "lifecycle": "committed",
+      "status": "green",
+      "stage": "mvp",
+      "plainSummary": "End-to-end test of Obsidian onboarding, spotlights, symptom-to-patch editing, and restore points.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": null,
+      "checkpointMeta": {
+        "clusterNodeIds": [
+          "T6.1",
+          "T6.2",
+          "T6.3",
+          "PATCH-1"
+        ],
+        "acceptanceCriteria": "Ready to launch and build a real project like the Dwarf Fortress mod.",
+        "userVerified": true,
+        "collapsed": true,
+        "milestoneSummary": "Step 2 + PATCH-1 & Step 2.1 fixes verified on 7-milestone JRPG Arena field test: Obsidian onboarding, platform constraints, spotlight highlights, live auto-sync + Jump locator, upstream checkpoint guard, and per-window chooser active.",
+        "archivedAt": "2026-12-10T23:23:32.542Z",
+        "gitCommitHash": "1afdbedafe63fb6bd870956d85a180112f94db8e",
+        "gitTagName": "dr-roadmap/cp/CP6"
+      },
+      "createdAt": "2026-12-09T03:16:41.801Z",
+      "updatedAt": "2026-12-10T23:23:32.542Z",
+      "buildState": "built",
+      "symptomReport": null,
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "PATCH-1",
+      "title": "Per-Window Project Chooser & Dev Folder Auto-Discovery",
+      "nodeType": "patch",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "buildState": "built",
+      "plainSummary": "Auto-discover sibling Dev/Obsidian project folders, isolate per-window workspace state, and show a 1-click Project Chooser whenever Antigravity launches the pane with empty {} arguments.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Auto-discover sibling Dev/Obsidian folders + per-window pinned workspacePath + 1-click Window Project Chooser on {} launches",
+        "interfaces": "CandidateWorkspace, discoverCandidateWorkspaces, launchedWithoutWorkspaceArg",
+        "files": [
+          "dr-roadmap-mcp/server/workspaceState.ts",
+          "dr-roadmap-mcp/server/tools.ts",
+          "dr-roadmap-mcp/bridge/mcpAppBridge.ts",
+          "dr-roadmap-mcp/core/ui/RoadmapApp.tsx",
+          "dr-roadmap-mcp/core/ui/WelcomeOverlay.tsx"
+        ],
+        "sanityCheck": "npm test"
+      },
+      "checkpointMeta": null,
+      "symptomReport": {
+        "observedBehavior": "Opening Dr. Roadmap from the + menu in a new Antigravity window (RPG_TEST_CONCEPT-test01) still showed the previous Dr. Roadmap project instead of the new window's project.",
+        "culpritNodeId": "T6.1",
+        "rootCauseSummary": "Antigravity shares one global MCP server process across windows and invokes + menu entrypoints with empty {} arguments (no window folder path), causing fallback to the last global workspacePath."
+      },
+      "createdAt": "2026-12-10T00:11:17.415Z",
+      "updatedAt": "2026-12-10T23:23:32.542Z",
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T7.1",
+      "title": "Multi-Branch Schema & Dashed Interaction Lines",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "buildState": "built",
+      "plainSummary": "Add Final Goal anchor nodes, parallel systemGroup lanes, dashed cross-branch interaction lines, and linearity warnings.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Multi-branch converging web schema ('goal' nodes, systemGroup lanes, dashed 'interaction' edges) + anti-conga-line linearity detector + systemGroup-aware Dagre layout",
+        "interfaces": "NodeType ('goal'), EdgeKind ('interaction'), CreativeAssumption, canAddInteractionEdge, checkGraphLinearityWarning, buildFoldedGraphView, computeDagrePositions",
+        "files": [
+          "dr-roadmap-mcp/core/schema.ts",
+          "dr-roadmap-mcp/core/dag.ts",
+          "dr-roadmap-mcp/core/ui/layout.ts"
+        ],
+        "sanityCheck": "Interaction edges bypass topological cycle errors & Dagre rank distortion; 1D chains >=4 nodes emit linearityWarning"
+      },
+      "checkpointMeta": null,
+      "symptomReport": null,
+      "createdAt": "2026-12-10T23:23:37.682Z",
+      "updatedAt": "2026-12-10T23:36:38.069Z",
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T7.2",
+      "title": "Creative-Liberty Guardrails & Brainstorm Drafts",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "buildState": "built",
+      "plainSummary": "Track creativeAssumptions[] for user approval and write [Proposed Default] Obsidian brainstorm drafts.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Creative-liberty guardrails ([Proposed Default — Approve or Tweak] enforcement + milestone build gates), cross-branch interaction edge store/tools, and non-destructive Obsidian Brainstorm draft writer",
+        "interfaces": "upsert_interaction_edge, set_creative_assumptions, approve_creative_assumption, write_brainstorm_draft",
+        "files": [
+          "dr-roadmap-mcp/core/store.ts",
+          "dr-roadmap-mcp/core/obsidianMirror.ts",
+          "dr-roadmap-mcp/core/ui/GraphCanvas.tsx",
+          "dr-roadmap-mcp/server/tools.ts",
+          "dr-roadmap-mcp/server/workspaceState.ts",
+          "dr-roadmap-mcp/tests/step3_web.test.ts"
+        ],
+        "fileOwnership": {
+          "\"dr-roadmap-mcp/core/obsidianMirror.ts\"": [
+            "writeObsidianBrainstormDraft",
+            "BrainstormDraftSection"
+          ],
+          "\"dr-roadmap-mcp/core/store.ts\"": [
+            "enforceCreativeAssumptionGuard",
+            "upsertInteractionEdge",
+            "setCreativeAssumptions",
+            "approveCreativeAssumption",
+            "writeBrainstormDraft"
+          ],
+          "\"dr-roadmap-mcp/core/ui/GraphCanvas.tsx\"": [
+            "canTriggerCheckpointBuild"
+          ],
+          "\"dr-roadmap-mcp/server/tools.ts\"": [
+            "upsert_interaction_edge",
+            "set_creative_assumptions",
+            "approve_creative_assumption",
+            "write_brainstorm_draft"
+          ]
+        },
+        "sanityCheck": "16/16 automated tests passing including step3_web.test.ts"
+      },
+      "checkpointMeta": null,
+      "symptomReport": null,
+      "createdAt": "2026-12-10T23:23:37.778Z",
+      "updatedAt": "2026-12-10T23:36:38.069Z",
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "CP7_Web",
+      "title": "Branch A Checkpoint: Converging Web & Guardrails",
+      "nodeType": "checkpoint",
+      "lifecycle": "committed",
+      "status": "green",
+      "stage": "mvp",
+      "buildState": "built",
+      "plainSummary": "Verify parallel branches, dashed interaction edges, and creative assumption locks.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": null,
+      "checkpointMeta": {
+        "clusterNodeIds": [
+          "T7.1",
+          "T7.2"
+        ],
+        "acceptanceCriteria": "Unit tests pass for interaction lines, linearity checks, and creative assumption blocking.",
+        "userVerified": true,
+        "collapsed": true,
+        "milestoneSummary": "Branch A verified: Multi-branch converging web ('goal' nodes, systemGroup lanes, dashed 'interaction' edges, anti-conga-line warning), [Proposed Default — Approve or Tweak] creative-liberty guardrails + build gates, and non-destructive Obsidian Brainstorm draft writer (16/16 tests passing).",
+        "archivedAt": "2026-12-10T23:36:38.069Z",
+        "gitCommitHash": "cc81bc5650e032bcc663b1cea27a5f110e3cb31b",
+        "gitTagName": "dr-roadmap/cp/CP7_Web"
+      },
+      "symptomReport": null,
+      "createdAt": "2026-12-10T23:23:37.870Z",
+      "updatedAt": "2026-12-10T23:36:38.069Z",
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T8.1",
+      "title": "Isolated Per-Project Screenshot Storage & Mirror",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "buildState": "built",
+      "plainSummary": "Store screenshots strictly inside each project folder (<Project>/.dr-roadmap/field-notes/) + auto-prune deleted projects.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Per-project .dr-roadmap/field-notes/ screenshot decoder/reader with hard Tool-vs.-Project directory guard, Obsidian Attachments/ + Field Notes.md mirror, and dead-workspace auto-pruning",
+        "interfaces": "FieldNote, assertIsolatedProjectRoot, saveFieldNoteImage, readFieldNoteImageAsDataUrl, RoadmapStore.addFieldNote/updateFieldNote/readFieldNoteImage",
+        "files": [
+          "dr-roadmap-mcp/core/fieldNotes.ts",
+          "dr-roadmap-mcp/core/schema.ts",
+          "dr-roadmap-mcp/core/index.ts",
+          "dr-roadmap-mcp/core/obsidianMirror.ts",
+          "dr-roadmap-mcp/core/store.ts",
+          "dr-roadmap-mcp/server/workspaceState.ts"
+        ],
+        "fileOwnership": {
+          "\"dr-roadmap-mcp/core/obsidianMirror.ts\"": [
+            "syncObsidianMirror"
+          ],
+          "\"dr-roadmap-mcp/core/schema.ts\"": [
+            "FieldNote",
+            "FieldNoteStatus"
+          ],
+          "\"dr-roadmap-mcp/core/store.ts\"": [
+            "addFieldNote",
+            "updateFieldNote",
+            "readFieldNoteImage"
+          ],
+          "\"dr-roadmap-mcp/server/workspaceState.ts\"": [
+            "readState",
+            "formatPayloadSummaryForModel"
+          ]
+        },
+        "sanityCheck": "Screenshots stored strictly under <Project>/.dr-roadmap/field-notes/ with zero base64 in graph.json; tool folders rejected; deleted workspaces pruned"
+      },
+      "checkpointMeta": null,
+      "symptomReport": null,
+      "createdAt": "2026-12-10T23:23:37.964Z",
+      "updatedAt": "2026-12-10T23:52:28.213Z",
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T8.2",
+      "title": "Non-Interrupting Next-Prompt Flag Tools",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "buildState": "built",
+      "plainSummary": "Flag Field Notes quietly via updateModelContext + disk markers so the AI reads them on your next prompt without interrupting.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Field Note MCP tools (add_field_note, update_field_note, app_get_field_note_image) + McpAppHostBridge non-interrupting updateModelContext next-prompt flagger",
+        "interfaces": "add_field_note, update_field_note, app_get_field_note_image, RoadmapHostBridge.addFieldNote/updateFieldNote/getFieldNoteImage",
+        "files": [
+          "dr-roadmap-mcp/server/tools.ts",
+          "dr-roadmap-mcp/bridge/hostBridge.ts",
+          "dr-roadmap-mcp/bridge/mcpAppBridge.ts",
+          "dr-roadmap-mcp/tests/step3_notes.test.ts"
+        ],
+        "fileOwnership": {
+          "\"dr-roadmap-mcp/bridge/mcpAppBridge.ts\"": [
+            "syncFlaggedContextToHost",
+            "addFieldNote",
+            "updateFieldNote",
+            "getFieldNoteImage"
+          ],
+          "\"dr-roadmap-mcp/server/tools.ts\"": [
+            "add_field_note",
+            "update_field_note",
+            "app_get_field_note_image"
+          ]
+        },
+        "sanityCheck": "18/18 automated tests passing including step3_notes.test.ts"
+      },
+      "checkpointMeta": null,
+      "symptomReport": null,
+      "createdAt": "2026-12-10T23:23:38.060Z",
+      "updatedAt": "2026-12-10T23:52:28.213Z",
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "CP7_Notes",
+      "title": "Branch B Checkpoint: Isolated Screenshot Field Notes",
+      "nodeType": "checkpoint",
+      "lifecycle": "committed",
+      "status": "green",
+      "stage": "mvp",
+      "buildState": "built",
+      "plainSummary": "Verify isolated per-project screenshot capture, Obsidian Attachments mirror, and non-interrupting flags.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": null,
+      "checkpointMeta": {
+        "clusterNodeIds": [
+          "T8.1",
+          "T8.2"
+        ],
+        "acceptanceCriteria": "Unit tests confirm zero data leakage into tool folders and < 1 MiB payloads.",
+        "userVerified": true,
+        "collapsed": true,
+        "milestoneSummary": "Branch B verified: Isolated per-project screenshot Field Notes (<Project>/.dr-roadmap/field-notes/), hard Tool-vs.-Project folder guard, dead-workspace auto-pruning, Obsidian Attachments/ + Field Notes.md mirror, non-interrupting updateModelContext next-prompt flagger, and 1-click promotion to Bug/Patch or Ghost cards (18/18 tests passing).",
+        "archivedAt": "2026-12-10T23:52:28.213Z",
+        "gitCommitHash": "02e7e0064d2714e960b0918acd34dbeb085a127c",
+        "gitTagName": "dr-roadmap/cp/CP7_Notes"
+      },
+      "symptomReport": null,
+      "createdAt": "2026-12-10T23:23:38.160Z",
+      "updatedAt": "2026-12-10T23:52:28.213Z",
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T9.1",
+      "title": "Converging Web UI & Ctrl+V Field Notes Drawer",
+      "nodeType": "task",
+      "lifecycle": "committed",
+      "status": "green",
+      "stage": "mvp",
+      "buildState": "built",
+      "plainSummary": "Render Final Goal banner, clickable dashed interaction lines, Creative Assumptions checklist, and Ctrl+V screenshot drawer.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Step 3 Interactive UI: Ctrl+V FieldNotesDrawer (thumbnail lazy-load, next-prompt flag toggle, 1-click promote to Bug/Patch or Ghost), Final Goal card styling & systemGroup branch tags, clickable dashed cross-branch interaction popover, and BriefingCard Creative Assumptions checklist",
+        "interfaces": "FieldNotesDrawer, RoadmapNodeCard (goal + systemGroup + 📸/🎨 badges), BriefingCard (Creative Assumptions checklist), RoadmapApp (interaction popover)",
+        "files": [
+          "dr-roadmap-mcp/core/ui/FieldNotesDrawer.tsx",
+          "dr-roadmap-mcp/core/ui/RoadmapNodeCard.tsx",
+          "dr-roadmap-mcp/core/ui/GraphCanvas.tsx",
+          "dr-roadmap-mcp/core/ui/BriefingCard.tsx",
+          "dr-roadmap-mcp/core/ui/RoadmapApp.tsx",
+          "dr-roadmap-mcp/core/ui/roadmap.css"
+        ],
+        "fileOwnership": {
+          "\"dr-roadmap-mcp/core/ui/BriefingCard.tsx\"": [
+            "BriefingCard"
+          ],
+          "\"dr-roadmap-mcp/core/ui/FieldNotesDrawer.tsx\"": [
+            "FieldNotesDrawer"
+          ],
+          "\"dr-roadmap-mcp/core/ui/GraphCanvas.tsx\"": [
+            "GraphCanvas"
+          ],
+          "\"dr-roadmap-mcp/core/ui/RoadmapApp.tsx\"": [
+            "RoadmapApp"
+          ],
+          "\"dr-roadmap-mcp/core/ui/RoadmapNodeCard.tsx\"": [
+            "RoadmapNodeCard"
+          ]
+        },
+        "sanityCheck": "Vite single-file React + @xyflow/react bundle compiles cleanly with zero TypeScript errors"
+      },
+      "checkpointMeta": null,
+      "symptomReport": null,
+      "createdAt": "2026-12-10T23:23:38.263Z",
+      "updatedAt": "2026-12-10T23:55:32.646Z",
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "T9.2",
+      "title": "Dr. Roadmap Skill v0.3.0 (Multi-Branch & Flags)",
+      "nodeType": "task",
+      "lifecycle": "committed",
+      "status": "green",
+      "stage": "mvp",
+      "buildState": "built",
+      "plainSummary": "Enforce Goal-first multi-branch decomposition, creative assumption sign-off, and flagged screenshot inspection on every turn.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Dr. Roadmap plugin v0.3.0 skill & manifest enforcing start-of-turn flagged Field Note screenshot inspection, Goal-first multi-branch decomposition, and [Proposed Default — Approve or Tweak] creative guardrails",
+        "interfaces": "dr-roadmap SKILL.md v0.3.0, canTriggerCheckpointBuild",
+        "files": [
+          "dr-roadmap-mcp/plugin-bundle/skills/dr-roadmap/SKILL.md",
+          "dr-roadmap-mcp/plugin-bundle/plugin.json",
+          "dr-roadmap-mcp/package.json",
+          "dr-roadmap-mcp/core/dag.ts",
+          "dr-roadmap-mcp/tests/step3_final.test.ts"
+        ],
+        "fileOwnership": {
+          "\"dr-roadmap-mcp/core/dag.ts\"": [
+            "canTriggerCheckpointBuild"
+          ],
+          "\"dr-roadmap-mcp/plugin-bundle/plugin.json\"": [
+            "version 0.3.0"
+          ],
+          "\"dr-roadmap-mcp/plugin-bundle/skills/dr-roadmap/SKILL.md\"": [
+            "Dr. Roadmap v0.3 protocol"
+          ]
+        },
+        "sanityCheck": "20/20 automated tests passing across 7 suites; plugin v0.3.0 installed & MCP server refreshed"
+      },
+      "checkpointMeta": null,
+      "symptomReport": null,
+      "createdAt": "2026-12-10T23:23:38.378Z",
+      "updatedAt": "2026-12-10T23:57:51.472Z",
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "CP8_Final",
+      "title": "Final Convergence: Step 3 Complete",
+      "nodeType": "checkpoint",
+      "lifecycle": "committed",
+      "status": "yellow",
+      "stage": "mvp",
+      "buildState": "ready_for_test",
+      "plainSummary": "Branch A + Branch B converge into the unified multi-branch planner & screenshot notebook.",
+      "blockerReason": "Converges after Branch A and Branch B pass.",
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": null,
+      "checkpointMeta": {
+        "clusterNodeIds": [
+          "T9.1",
+          "T9.2"
+        ],
+        "acceptanceCriteria": "End-to-end test of multi-branch roadmap, creative locks, and Ctrl+V flagged screenshot note.",
+        "userVerified": false,
+        "collapsed": false
+      },
+      "symptomReport": null,
+      "createdAt": "2026-12-10T23:23:38.493Z",
+      "updatedAt": "2026-12-10T23:57:51.472Z",
+      "systemGroup": null,
+      "creativeAssumptions": []
+    },
+    {
+      "id": "GOAL_v03",
+      "title": "Dr. Roadmap v0.3 — Converging Web & Field Notes",
+      "nodeType": "goal",
+      "lifecycle": "committed",
+      "status": "green",
+      "stage": "mvp",
+      "buildState": "not_built",
+      "plainSummary": "Multi-branch converging roadmap, creative-liberty guardrails, Obsidian brainstorm drafting, and per-project screenshot Field Notes ready for real multi-system builds.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": null,
+      "checkpointMeta": null,
+      "symptomReport": null,
+      "systemGroup": "Final Product Goal",
+      "creativeAssumptions": [],
+      "createdAt": "2026-12-10T23:57:56.674Z",
+      "updatedAt": "2026-12-10T23:57:56.674Z"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-T1.1-T1.2",
+      "source": "T1.1",
+      "target": "T1.2",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T1.2-T1.3",
+      "source": "T1.2",
+      "target": "T1.3",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T1.3-CP1",
+      "source": "T1.3",
+      "target": "CP1",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-CP1-T2.1",
+      "source": "CP1",
+      "target": "T2.1",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T2.1-T2.2",
+      "source": "T2.1",
+      "target": "T2.2",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T2.2-T2.3",
+      "source": "T2.2",
+      "target": "T2.3",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T2.3-CP2",
+      "source": "T2.3",
+      "target": "CP2",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-CP2-T3.1",
+      "source": "CP2",
+      "target": "T3.1",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T3.1-T3.2",
+      "source": "T3.1",
+      "target": "T3.2",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T3.2-CP3",
+      "source": "T3.2",
+      "target": "CP3",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-CP3-T4.1",
+      "source": "CP3",
+      "target": "T4.1",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T4.1-T4.2",
+      "source": "T4.1",
+      "target": "T4.2",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T4.2-T4.3",
+      "source": "T4.2",
+      "target": "T4.3",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T4.3-CP4",
+      "source": "T4.3",
+      "target": "CP4",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-CP4-T5.1",
+      "source": "CP4",
+      "target": "T5.1",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T5.1-T5.2",
+      "source": "T5.1",
+      "target": "T5.2",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T5.2-T5.3",
+      "source": "T5.2",
+      "target": "T5.3",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T5.3-CP5",
+      "source": "T5.3",
+      "target": "CP5",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-CP5-T6.1",
+      "source": "CP5",
+      "target": "T6.1",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T6.1-T6.2",
+      "source": "T6.1",
+      "target": "T6.2",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T6.2-T6.3",
+      "source": "T6.2",
+      "target": "T6.3",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T6.3-CP6",
+      "source": "T6.3",
+      "target": "CP6",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T6.1-PATCH-1",
+      "source": "T6.1",
+      "target": "PATCH-1",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-PATCH-1-CP6",
+      "source": "PATCH-1",
+      "target": "CP6",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-CP6-T7.1",
+      "source": "CP6",
+      "target": "T7.1",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-CP6-T7.2",
+      "source": "CP6",
+      "target": "T7.2",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T7.1-CP7_Web",
+      "source": "T7.1",
+      "target": "CP7_Web",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T7.2-CP7_Web",
+      "source": "T7.2",
+      "target": "CP7_Web",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-CP6-T8.1",
+      "source": "CP6",
+      "target": "T8.1",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-CP6-T8.2",
+      "source": "CP6",
+      "target": "T8.2",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T8.1-CP7_Notes",
+      "source": "T8.1",
+      "target": "CP7_Notes",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T8.2-CP7_Notes",
+      "source": "T8.2",
+      "target": "CP7_Notes",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-CP7_Web-T9.1",
+      "source": "CP7_Web",
+      "target": "T9.1",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-CP7_Notes-T9.1",
+      "source": "CP7_Notes",
+      "target": "T9.1",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-CP7_Web-T9.2",
+      "source": "CP7_Web",
+      "target": "T9.2",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-CP7_Notes-T9.2",
+      "source": "CP7_Notes",
+      "target": "T9.2",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T9.1-CP8_Final",
+      "source": "T9.1",
+      "target": "CP8_Final",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T9.2-CP8_Final",
+      "source": "T9.2",
+      "target": "CP8_Final",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "ix-T7.2-T8.2",
+      "source": "T7.2",
+      "target": "T8.2",
+      "edgeKind": "interaction",
+      "label": "⚡ Shared Non-Interrupting UX",
+      "interactionQuestion": "How do Creative Assumptions (Branch A) and Screenshot Field Notes (Branch B) stay non-interrupting in the UI?",
+      "resolved": true,
+      "resolutionSummary": "Both store state on disk and surface card/drawer flags read on the next prompt without firing unsolicited chat messages."
+    },
+    {
+      "id": "e-CP8_Final-GOAL_v03",
+      "source": "CP8_Final",
+      "target": "GOAL_v03",
+      "edgeKind": "prerequisite"
+    }
+  ],
+  "positions": {
+    "T1.1": {
+      "x": 80,
+      "y": 80
+    },
+    "T1.2": {
+      "x": 80,
+      "y": 210
+    },
+    "T1.3": {
+      "x": 80,
+      "y": 340
+    },
+    "CP1": {
+      "x": 60,
+      "y": 130
+    },
+    "T2.1": {
+      "x": 680,
+      "y": 120
+    },
+    "T2.2": {
+      "x": 680,
+      "y": 240
+    },
+    "T2.3": {
+      "x": 680,
+      "y": 360
+    },
+    "CP2": {
+      "x": 425,
+      "y": 130
+    },
+    "T3.1": {
+      "x": 640,
+      "y": 130
+    },
+    "T3.2": {
+      "x": 640,
+      "y": 310
+    },
+    "CP3": {
+      "x": 790,
+      "y": 130
+    },
+    "T4.1": {
+      "x": 1155,
+      "y": 130
+    },
+    "T4.2": {
+      "x": 1520,
+      "y": 130
+    },
+    "T4.3": {
+      "x": 1885,
+      "y": 130
+    },
+    "CP4": {
+      "x": 1155,
+      "y": 130
+    },
+    "T5.1": {
+      "x": 1520,
+      "y": 130
+    },
+    "T5.2": {
+      "x": 1885,
+      "y": 130
+    },
+    "T5.3": {
+      "x": 2250,
+      "y": 130
+    },
+    "CP5": {
+      "x": 1520,
+      "y": 130
+    },
+    "T6.1": {
+      "x": 1885,
+      "y": 130
+    },
+    "T6.2": {
+      "x": 2250,
+      "y": 130
+    },
+    "T6.3": {
+      "x": 2615,
+      "y": 130
+    },
+    "CP6": {
+      "x": 1722,
+      "y": 331
+    },
+    "PATCH-1": {
+      "x": 2005,
+      "y": 280
+    },
+    "T7.1": {
+      "x": 2240,
+      "y": 40
+    },
+    "T7.2": {
+      "x": 2240,
+      "y": 185
+    },
+    "CP7_Web": {
+      "x": 2560,
+      "y": 110
+    },
+    "T8.1": {
+      "x": 2240,
+      "y": 360
+    },
+    "T8.2": {
+      "x": 2240,
+      "y": 505
+    },
+    "CP7_Notes": {
+      "x": 2560,
+      "y": 430
+    },
+    "T9.1": {
+      "x": 2890,
+      "y": 190
+    },
+    "T9.2": {
+      "x": 2890,
+      "y": 350
+    },
+    "CP8_Final": {
+      "x": 3220,
+      "y": 270
+    },
+    "GOAL_v03": {
+      "x": 3451,
+      "y": 49
+    }
+  },
+  "parkingLot": [],
+  "updatedAt": "2026-12-11T00:47:28.058Z",
+  "obsidianVaultRelPath": "Auto Building Roadmap Vers_0.01",
+  "platformConstraints": null,
+  "fieldNotes": []
+}

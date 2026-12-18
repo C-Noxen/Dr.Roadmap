@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <!-- 10% outer margin kept clear; high-contrast DAG icon for dark and light themes -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#60A5FA" />
+    </marker>
+  </defs>
+  <line x1="40" y1="36" x2="80" y2="57" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)" />
+  <line x1="40" y1="92" x2="80" y2="71" stroke="#60A5FA" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)" />
+  <!-- Upstream Green node -->
+  <circle cx="28" cy="34" r="14" fill="#10B981" stroke="#ECFDF5" stroke-width="3" />
+  <!-- Upstream Yellow node -->
+  <circle cx="28" cy="94" r="14" fill="#F59E0B" stroke="#FFFBEB" stroke-width="3" />
+  <!-- Converging Checkpoint Milestone node -->
+  <rect x="82" y="48" width="30" height="32" rx="8" fill="#3B82F6" stroke="#EFF6FF" stroke-width="3" />
+  <path d="M 91 64 L 96 69 L 105 59" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

@@ -1,0 +1,12 @@
+{
+  "name": "dr-roadmap",
+  "displayName": "Dr. Roadmap",
+  "version": "0.3.0",
+  "description": "Interactive multi-branch converging DAG roadmap, creative-liberty guardrails, Obsidian brainstorm drafting, isolated screenshot Field Notes, and crash-safe product builder.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Scan my Obsidian notes in this folder, verify target-platform constraints, and map out parallel system branches one question at a time",
+    "Check any flagged Field Notes & screenshots in Dr. Roadmap and build the next ready milestone",
+    "Expand my rough idea into an Obsidian Brainstorm draft with [Proposed Default — Approve or Tweak] sections for review"
+  ]
+}

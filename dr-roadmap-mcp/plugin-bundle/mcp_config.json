@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "roadmap": {
+      "command": "node",
+      "args": [
+        "bin/mcp_entry.mjs"
+      ]
+    }
+  }
+}

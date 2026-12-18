@@ -1,0 +1,14 @@
+# Dependencies & compiled server output
+node_modules/
+**/node_modules/
+dr-roadmap-mcp/dist/
+*.tmp
+
+# Local personal Obsidian design vaults & workspace layout state (kept local on PC)
+Auto Building Roadmap/
+Auto Building Roadmap Vers_0.01/
+Roadmap Vault/
+**/.obsidian/workspace*.json
+
+# Local Field Note screenshots (keep private desktop captures off GitHub)
+.dr-roadmap/field-notes/
