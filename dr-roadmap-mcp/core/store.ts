@@ -13,6 +13,7 @@ import {
   canAddEdge,
   canAddInteractionEdge,
   findAffectedCheckpoints,
+  getBlockingCreativeAssumptions,
   getDependencyImpact,
   isPrerequisiteEdge,
   proposeYellowResolution,
@@ -40,10 +41,13 @@ import {
   writeObsidianBrainstormDraft,
 } from "./obsidianMirror.js";
 import {
+  ApprovalPolicy,
   BuildState,
   CheckpointMeta,
   createEmptyGraph,
   CreativeAssumption,
+  CreativeAssumptionImpact,
+  EnforcementMode,
   FieldNote,
   FieldNoteStatus,
   FlagStatus,
@@ -52,6 +56,7 @@ import {
   NodeType,
   normalizeGraphSchema,
   ParkedIdea,
+  PhaseMode,
   PlatformConstraints,
   ProposedOption,
   RoadmapEdge,
@@ -59,6 +64,8 @@ import {
   RoadmapNode,
   RoadmapStage,
   TechnicalSpec,
+  VerificationMethod,
+  VerificationReceipt,
 } from "./schema.js";
 
 export interface ClearNodeResult {
@@ -114,18 +121,31 @@ async function atomicWriteFile(filePath: string, content: string): Promise<void>
 const CREATIVE_ASSUMPTION_BLOCKER_TAG =
   "[Proposed Default — Approve or Tweak]";
 
-function enforceCreativeAssumptionGuard(node: RoadmapNode): void {
-  const unapprovedCount = (node.creativeAssumptions ?? []).filter(
-    (a) => !a.approved
-  ).length;
-  if (unapprovedCount > 0 && node.status === "green") {
+function enforceCreativeAssumptionGuard(
+  node: RoadmapNode,
+  policy: ApprovalPolicy = "balanced"
+): void {
+  const blockingCount = getBlockingCreativeAssumptions(node, policy).length;
+  if (blockingCount > 0 && node.status === "green") {
     node.status = "yellow";
     if (
       !node.blockerReason ||
       node.blockerReason.includes(CREATIVE_ASSUMPTION_BLOCKER_TAG)
     ) {
-      node.blockerReason = `Awaiting user sign-off on ${unapprovedCount} ${CREATIVE_ASSUMPTION_BLOCKER_TAG} creative assumption(s) to prevent silent AI creative liberties.`;
+      node.blockerReason = `Awaiting user sign-off on ${blockingCount} ${CREATIVE_ASSUMPTION_BLOCKER_TAG} creative assumption(s) to prevent silent AI creative liberties.`;
     }
+  } else if (
+    blockingCount === 0 &&
+    node.status === "yellow" &&
+    !node.blockingQuestion &&
+    !node.pendingEdit &&
+    !node.suggestedResolution &&
+    (node.proposedOptions.length === 0 || node.selectedOptionId !== null) &&
+    node.blockerReason !== null &&
+    node.blockerReason.includes(CREATIVE_ASSUMPTION_BLOCKER_TAG)
+  ) {
+    node.status = "green";
+    node.blockerReason = null;
   }
 }
 
@@ -169,8 +189,9 @@ export function renderNodeMarkdown(
   if ((node.creativeAssumptions ?? []).length > 0) {
     lines.push("## Creative Assumptions ([Proposed Default — Approve or Tweak])");
     for (const item of node.creativeAssumptions ?? []) {
+      const tierTag = (item.impact ?? "core") === "minor_reversible" ? "MINOR" : "CORE";
       lines.push(
-        `- [${item.approved ? "x" : " "}] **${item.summary}** (\`${item.id}\`) — \`[Proposed Default — Approve or Tweak]\`: ${item.proposedDefault} ${item.approved ? "*(Approved)*" : "*(Pending User Sign-Off)*"}`
+        `- [${item.approved ? "x" : " "}] **[${tierTag}] ${item.summary}** (\`${item.id}\`) — \`[Proposed Default — Approve or Tweak]\`: ${item.proposedDefault} ${item.approved ? "*(Approved)*" : "*(Pending User Sign-Off)*"}`
       );
     }
     lines.push("");
@@ -295,6 +316,11 @@ export function renderNodeMarkdown(
     if (node.checkpointMeta.gitTagName) {
       lines.push(
         `- **Git Restore Point:** \`${node.checkpointMeta.gitTagName}\` (${node.checkpointMeta.gitCommitHash ?? ""})`
+      );
+    }
+    if (node.checkpointMeta.verificationReceipt) {
+      lines.push(
+        `- **Verification Receipt:** [${node.checkpointMeta.verificationReceipt.method}] ${node.checkpointMeta.verificationReceipt.commandOrNote} (${node.checkpointMeta.verificationReceipt.recordedAt})`
       );
     }
     if (node.checkpointMeta.milestoneSummary) {
@@ -471,6 +497,44 @@ export class RoadmapStore {
     return this.save(graph);
   }
 
+  /**
+   * Decision 11: Human-only UI toggle between `"strict_gate"` (hard PreToolUse edit gate)
+   * and `"quick_edit"` (ad-hoc quick edits allowed).
+   */
+  async setEnforcementMode(mode: EnforcementMode): Promise<RoadmapGraph> {
+    const graph = await this.loadOrCreate();
+    graph.enforcementMode = mode;
+    return this.save(graph);
+  }
+
+  /**
+   * Decision 12: Explicit switch between `"planning"` and `"build_maintenance"` phase modes.
+   */
+  async setPhaseMode(mode: PhaseMode): Promise<RoadmapGraph> {
+    const graph = await this.loadOrCreate();
+    graph.phaseMode = mode;
+    return this.save(graph);
+  }
+
+  /**
+   * Decision 14: Human-only 3-stop Strictness Dial (`"hands_on"` | `"balanced"` | `"fast_prototype"`).
+   */
+  async setApprovalPolicy(policy: ApprovalPolicy): Promise<RoadmapGraph> {
+    const graph = await this.loadOrCreate();
+    graph.approvalPolicy = policy;
+    const now = new Date().toISOString();
+    for (const node of graph.nodes) {
+      if (node.lifecycle === "committed") {
+        const prevStatus = node.status;
+        enforceCreativeAssumptionGuard(node, policy);
+        if (node.status !== prevStatus) {
+          node.updatedAt = now;
+        }
+      }
+    }
+    return this.save(graph);
+  }
+
   async submitGhostConcept(input: {
     id?: string;
     title: string;
@@ -580,7 +644,7 @@ export class RoadmapStore {
         queuedForReview: false,
         updatedAt: now,
       };
-      enforceCreativeAssumptionGuard(node);
+      enforceCreativeAssumptionGuard(node, graph.approvalPolicy ?? "balanced");
       graph.nodes[existingIdx] = node;
     } else {
       node = {
@@ -607,7 +671,7 @@ export class RoadmapStore {
         createdAt: now,
         updatedAt: now,
       };
-      enforceCreativeAssumptionGuard(node);
+      enforceCreativeAssumptionGuard(node, graph.approvalPolicy ?? "balanced");
       graph.nodes.push(node);
     }
 
@@ -840,13 +904,14 @@ export class RoadmapStore {
     const topoOrder = topologicalSort(graph).map((n) => n.id);
     const clusterSet = new Set(checkpoint.checkpointMeta.clusterNodeIds);
 
+    const policy = graph.approvalPolicy ?? "balanced";
     const unapprovedCreativeNodes = [...scopeIds]
       .map((id) => graph.nodes.find((n) => n.id === id))
       .filter(
         (n): n is RoadmapNode =>
           n !== undefined &&
           n.lifecycle !== "archived" &&
-          (n.creativeAssumptions ?? []).some((a) => !a.approved)
+          getBlockingCreativeAssumptions(n, policy).length > 0
       );
 
     if (unapprovedCreativeNodes.length > 0) {
@@ -882,6 +947,7 @@ export class RoadmapStore {
       .filter((n) => n && n.buildState !== "built" && n.lifecycle !== "archived");
 
     const now = new Date().toISOString();
+    graph.phaseMode = "build_maintenance";
     let activeBuildingNodeId: string | null = null;
 
     if (unbuiltNodes.length > 0) {
@@ -1087,6 +1153,7 @@ export class RoadmapStore {
       id?: string;
       summary: string;
       proposedDefault: string;
+      impact?: CreativeAssumptionImpact;
       approved?: boolean;
     }>
   ): Promise<{ graph: RoadmapGraph; node: RoadmapNode }> {
@@ -1100,9 +1167,10 @@ export class RoadmapStore {
       id: a.id?.trim() || `ca-${idx + 1}`,
       summary: a.summary.trim(),
       proposedDefault: a.proposedDefault.trim(),
+      impact: a.impact === "minor_reversible" ? "minor_reversible" : "core",
       approved: Boolean(a.approved),
     }));
-    enforceCreativeAssumptionGuard(node);
+    enforceCreativeAssumptionGuard(node, graph.approvalPolicy ?? "balanced");
     node.updatedAt = new Date().toISOString();
 
     const saved = await this.save(graph);
@@ -1141,11 +1209,12 @@ export class RoadmapStore {
     }
     assumption.approved = input.approved;
 
+    const policy = graph.approvalPolicy ?? "balanced";
     if (!input.approved) {
-      enforceCreativeAssumptionGuard(node);
+      enforceCreativeAssumptionGuard(node, policy);
     } else if (
       (input.promoteToGreenIfClear ?? true) &&
-      list.every((a) => a.approved) &&
+      getBlockingCreativeAssumptions(node, policy).length === 0 &&
       node.status === "yellow" &&
       !node.blockingQuestion &&
       !node.pendingEdit &&
@@ -1275,7 +1344,7 @@ export class RoadmapStore {
     node.status = newStatus;
     node.blockerReason = newStatus === "green" ? null : blockerReason;
     node.blockingQuestion = null;
-    enforceCreativeAssumptionGuard(node);
+    enforceCreativeAssumptionGuard(node, graph.approvalPolicy ?? "balanced");
     node.updatedAt = new Date().toISOString();
 
     const saved = await this.save(graph);
@@ -1308,7 +1377,7 @@ export class RoadmapStore {
       throw new Error(`Node "${nodeId}" not found.`);
     }
     const updated = resolveYellowSuggestion(graph.nodes[idx], approved);
-    enforceCreativeAssumptionGuard(updated);
+    enforceCreativeAssumptionGuard(updated, graph.approvalPolicy ?? "balanced");
     graph.nodes[idx] = updated;
     const saved = await this.save(graph);
     return { graph: saved, node: updated };
@@ -1328,6 +1397,17 @@ export class RoadmapStore {
     }
 
     if (node.lifecycle === "ghost") {
+      if (options?.forceAction === "park") {
+        graph.parkingLot.push({
+          id: `park-${node.id}`,
+          title: node.title,
+          description: node.plainSummary,
+          reasonParked:
+            options.parkReason ??
+            "Moved from Ghost Staging Lane to Scope Parking Lot by user.",
+          createdAt: new Date().toISOString(),
+        });
+      }
       graph.nodes = graph.nodes.filter((n) => n.id !== nodeId);
       for (const fn of graph.fieldNotes ?? []) {
         if (fn.pinnedNodeId === nodeId) fn.pinnedNodeId = null;
@@ -1341,8 +1421,11 @@ export class RoadmapStore {
       await this.save(graph);
       return {
         cleared: true,
-        action: "deleted_ghost",
-        message: `Cleared unreviewed ghost node "${node.title}".`,
+        action: options?.forceAction === "park" ? "parked" : "deleted_ghost",
+        message:
+          options?.forceAction === "park"
+            ? `Moved Ghost concept "${node.title}" to Scope Parking Lot.`
+            : `Cleared unreviewed ghost node "${node.title}".`,
       };
     }
 
@@ -1489,14 +1572,19 @@ export class RoadmapStore {
    */
   async verifyAndArchiveCheckpoint(
     checkpointId: string,
-    milestoneSummary: string,
-    options?: { skipGitSnapshot?: boolean }
+    milestoneSummary?: string,
+    options?: {
+      skipGitSnapshot?: boolean;
+      verificationMethod?: VerificationMethod;
+      verificationNote?: string;
+    }
   ): Promise<{
     graph: RoadmapGraph;
     checkpoint: RoadmapNode;
     archivedFiles: string[];
     gitCommitHash?: string;
     gitTagName?: string;
+    verificationReceipt: VerificationReceipt;
   }> {
     const graph = await this.load();
     const checkpoint = graph.nodes.find((n) => n.id === checkpointId);
@@ -1516,10 +1604,16 @@ export class RoadmapStore {
     await fs.mkdir(checkpointArchiveDir, { recursive: true });
 
     const archivedFiles: string[] = [];
+    const clusterTitles: string[] = [];
+    const clusterSanityChecks: string[] = [];
 
     for (const memberId of checkpoint.checkpointMeta.clusterNodeIds) {
       const member = graph.nodes.find((n) => n.id === memberId);
       if (!member) continue;
+      clusterTitles.push(member.title);
+      if (member.technicalSpec?.sanityCheck?.trim()) {
+        clusterSanityChecks.push(member.technicalSpec.sanityCheck.trim());
+      }
 
       const activeMdPath = path.join(
         this.nodesDir,
@@ -1542,6 +1636,26 @@ export class RoadmapStore {
       member.updatedAt = now;
     }
 
+    const resolvedSummary =
+      milestoneSummary?.trim() ||
+      (clusterTitles.length > 0
+        ? `Verified ${checkpoint.title}: ${clusterTitles.join(", ")}.`
+        : `Verified ${checkpoint.title}.`);
+
+    const verificationReceipt: VerificationReceipt = {
+      method:
+        options?.verificationMethod ??
+        (clusterSanityChecks.length > 0 && !options?.verificationNote
+          ? "automated_test"
+          : "manual_playtest"),
+      commandOrNote:
+        options?.verificationNote?.trim() ||
+        (clusterSanityChecks.length > 0
+          ? clusterSanityChecks.join("; ")
+          : "User verified milestone in Dr. Roadmap"),
+      recordedAt: now,
+    };
+
     checkpoint.status = "green";
     checkpoint.buildState = "built";
     checkpoint.blockerReason = null;
@@ -1549,10 +1663,23 @@ export class RoadmapStore {
       ...checkpoint.checkpointMeta,
       userVerified: true,
       collapsed: true,
-      milestoneSummary: milestoneSummary.trim(),
+      milestoneSummary: resolvedSummary,
       archivedAt: now,
+      verificationReceipt,
     };
     checkpoint.updatedAt = now;
+
+    // Decision 12: Automatically return to `"planning"` phase once all committed milestones/tasks are built & verified
+    const hasRemainingUnbuiltWork = graph.nodes.some(
+      (n) =>
+        n.lifecycle === "committed" &&
+        n.nodeType !== "goal" &&
+        n.buildState !== "built" &&
+        !(n.nodeType === "checkpoint" && n.checkpointMeta?.userVerified)
+    );
+    if (!hasRemainingUnbuiltWork) {
+      graph.phaseMode = "planning";
+    }
 
     const summaryDocPath = path.join(checkpointArchiveDir, "MILESTONE_SUMMARY.md");
     await atomicWriteFile(
@@ -1562,6 +1689,7 @@ export class RoadmapStore {
         "",
         `- **Archived At:** ${now}`,
         `- **Cluster Nodes:** ${checkpoint.checkpointMeta.clusterNodeIds.join(", ")}`,
+        `- **Verification Receipt:** [${verificationReceipt.method}] ${verificationReceipt.commandOrNote}`,
         "",
         "## Concise Active-Context Summary",
         checkpoint.checkpointMeta.milestoneSummary,
@@ -1579,7 +1707,7 @@ export class RoadmapStore {
         const snap = await createCheckpointSnapshot(
           this.workspaceRoot,
           checkpointId,
-          milestoneSummary.trim()
+          resolvedSummary
         );
         gitCommitHash = snap.commitHash;
         gitTagName = snap.tagName;
@@ -1602,6 +1730,7 @@ export class RoadmapStore {
       archivedFiles,
       gitCommitHash,
       gitTagName,
+      verificationReceipt,
     };
   }
 

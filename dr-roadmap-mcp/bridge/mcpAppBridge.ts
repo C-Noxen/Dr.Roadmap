@@ -11,8 +11,11 @@ import {
 } from "@modelcontextprotocol/ext-apps";
 import { z } from "zod/v4";
 import type {
+  ApprovalPolicy,
+  EnforcementMode,
   FieldNoteStatus,
   NodePosition,
+  PhaseMode,
   RoadmapNode,
 } from "../core/schema.js";
 import type { ClearNodeResult } from "../core/store.js";
@@ -71,7 +74,7 @@ export class McpAppHostBridge implements RoadmapHostBridge {
   private activeWorkspacePath?: string;
 
   constructor() {
-    this.app = new App({ name: "Dr. Roadmap", version: "0.3.0" }, {});
+    this.app = new App({ name: "Dr. Roadmap", version: "0.4.0" }, {});
   }
 
   private buildFlaggedContextText(payload: RoadmapViewPayload): string {
@@ -406,6 +409,22 @@ export class McpAppHostBridge implements RoadmapHostBridge {
     return { ...res, payload };
   }
 
+  async verifyAndArchiveCheckpoint(
+    checkpointId: string,
+    milestoneSummary?: string,
+    verificationNote?: string
+  ): Promise<RoadmapViewPayload> {
+    return this.invokePayloadTool("verify_and_archive_checkpoint", {
+      checkpointId,
+      ...(milestoneSummary?.trim()
+        ? { milestoneSummary: milestoneSummary.trim() }
+        : {}),
+      ...(verificationNote?.trim()
+        ? { verificationNote: verificationNote.trim() }
+        : {}),
+    });
+  }
+
   async reportSymptomToAI(
     observedBehavior: string,
     crashOrLogSnippet?: string
@@ -573,5 +592,23 @@ export class McpAppHostBridge implements RoadmapHostBridge {
       absPath: string;
       mimeType: string;
     };
+  }
+
+  async setEnforcementMode(mode: EnforcementMode): Promise<RoadmapViewPayload> {
+    return this.invokePayloadTool("app_set_enforcement_mode", {
+      enforcementMode: mode,
+    });
+  }
+
+  async setPhaseMode(mode: PhaseMode): Promise<RoadmapViewPayload> {
+    return this.invokePayloadTool("set_phase_mode", {
+      phaseMode: mode,
+    });
+  }
+
+  async setApprovalPolicy(policy: ApprovalPolicy): Promise<RoadmapViewPayload> {
+    return this.invokePayloadTool("app_set_approval_policy", {
+      approvalPolicy: policy,
+    });
   }
 }

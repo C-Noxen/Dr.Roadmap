@@ -1,4 +1,4 @@
-# Dr. Roadmap v0.3 — Converging Web & Field Notes (`GOAL_v03`)
+# Dr. Roadmap v1.0 — Enforced & Portable Planner (`GOAL_v1`)
 
 - **Type:** goal
 - **System Branch / Pillar:** Final Product Goal
@@ -9,8 +9,8 @@
 - **Queued for AI Review:** No
 
 ## Layer 1 — Plain English Goal
-Multi-branch converging roadmap, creative-liberty guardrails, Obsidian brainstorm drafting, and per-project screenshot Field Notes ready for real multi-system builds.
+Hard-enforced human-in-the-loop governance, 1-click UI verification, 3-stop Strictness Dial, and 100% portable core ready for fast standalone porting whenever needed.
 
 ## Dependencies
-- **Upstream Prerequisites:** `CP8_Final`
+- **Upstream Prerequisites:** `CP10_Final`
 - **Downstream Dependents:** None

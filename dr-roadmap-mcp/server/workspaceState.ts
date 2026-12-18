@@ -460,6 +460,7 @@ export function formatPayloadSummaryForModel(payload: RoadmapAppPayload): string
 
   return [
     `Dr. Roadmap — ${graph.projectName} (${workspacePath})`,
+    `Phase Mode: ${(graph.phaseMode ?? "build_maintenance").toUpperCase()} | Execution Gate: ${(graph.enforcementMode ?? "strict_gate").toUpperCase()} | Strictness Policy: ${(graph.approvalPolicy ?? "balanced").toUpperCase()}`,
     `Obsidian Vault: ${graph.obsidianVaultRelPath ?? obsidianScan.recommendedVaultRelPath ?? "None"} (${obsidianScan.userNotes.length} user brainstorm notes)`,
     `Platform Constraints Verified: ${graph.platformConstraints ? graph.platformConstraints.targetPlatform : "Not yet recorded"}`,
     `Nodes: ${committedCount} committed, ${ghostCount} ghost (unreviewed), ${archivedCount} archived | Edges: ${graph.edges.length} | Field Notes: ${fieldNotes.length} (${flaggedNotes.length} flagged)`,

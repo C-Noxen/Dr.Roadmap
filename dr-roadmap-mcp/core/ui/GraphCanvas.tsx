@@ -46,6 +46,7 @@ export interface GraphCanvasProps {
   onToggleCollapse: (checkpointId: string, nextCollapsed: boolean) => void;
   onQuickClearGhost: (nodeId: string) => void;
   onTriggerBuild: (checkpointId: string, checkpointTitle: string) => void;
+  onVerifyCheckpoint: (checkpointId: string, checkpointTitle: string) => void;
   autoArrangeTrigger: number;
 }
 
@@ -60,6 +61,7 @@ export function GraphCanvas({
   onToggleCollapse,
   onQuickClearGhost,
   onTriggerBuild,
+  onVerifyCheckpoint,
   autoArrangeTrigger,
 }: GraphCanvasProps): React.ReactElement {
   const rfRef = useRef<ReactFlowInstance<RoadmapFlowNode, Edge> | null>(null);
@@ -95,12 +97,14 @@ export function GraphCanvas({
   }, [payload.graph.fieldNotes, folded.hiddenMemberToCheckpoint]);
 
   const initialFlowNodes = useMemo<RoadmapFlowNode[]>(() => {
+    const activePolicy = payload.graph.approvalPolicy ?? "balanced";
     return folded.visibleNodes.map((n) => ({
       id: n.id,
       type: "roadmapCard",
       position: folded.positions[n.id] ?? { x: 80, y: 80 },
       data: {
         roadmapNode: n,
+        approvalPolicy: activePolicy,
         isMvpRequired: mvpSet.has(n.id),
         isSelected: n.id === selectedNodeId,
         canBuildMilestone: canTriggerCheckpointBuild(payload.graph, n),
@@ -109,6 +113,7 @@ export function GraphCanvas({
         onToggleCollapse,
         onQuickClearGhost,
         onTriggerBuild,
+        onVerifyCheckpoint,
         onOpenFieldNotes,
       },
     }));
@@ -121,6 +126,7 @@ export function GraphCanvas({
     onToggleCollapse,
     onQuickClearGhost,
     onTriggerBuild,
+    onVerifyCheckpoint,
     onOpenFieldNotes,
   ]);
 

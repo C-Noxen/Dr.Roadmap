@@ -3,7 +3,7 @@ name: dr-roadmap
 description: Guided multi-branch converging DAG software planning, freeform Obsidian vault onboarding & brainstorm drafting, creative-liberty guardrails, target-platform feasibility research, spotlight milestone builds, screenshot Field Notes, and plain-English symptom/bug patching via the Dr. Roadmap MCP App. Activate whenever planning, brainstorming, reviewing, building, or debugging a project with Dr. Roadmap (.dr-roadmap/).
 ---
 
-# Dr. Roadmap — Agent Workflow & Rules of Engagement (v0.3)
+# Dr. Roadmap — Agent Workflow & Rules of Engagement (v0.4)
 
 Whenever working on a project using **Dr. Roadmap** (`.dr-roadmap/` or the `dr-roadmap_roadmap` MCP tools), follow these protocols strictly:
 
@@ -21,7 +21,7 @@ Whenever working on a project using **Dr. Roadmap** (`.dr-roadmap/` or the `dr-r
 - **One Question at a Time:** Never dump a wall of questions on the user. Ask **one focused question at a time** and verify shared definitions.
 - **Zero Silent AI Creative Liberties (`[Proposed Default — Approve or Tweak]`):**
   - Never quietly invent mechanics, formulas, UI layouts, or domain rules on the user's behalf—even when the user asks to move fast.
-  - Whenever expanding a rough concept leaves creative blanks, record AI suggestions explicitly via `creativeAssumptions` (`upsert_committed_node` or `set_creative_assumptions`). Cards with unapproved creative assumptions stay **Yellow** and block `start_milestone_build` until the user explicitly approves or tweaks them (`approve_creative_assumption`).
+  - Whenever expanding a rough concept leaves creative blanks, record AI suggestions explicitly via `creativeAssumptions` (`upsert_committed_node` or `set_creative_assumptions`), tagging core mechanics, schemas, external dependencies, and hard-to-reverse architecture as `impact: "core"`, and minor reversible tuning constants/labels as `impact: "minor_reversible"`. Under the project's 3-stop Strictness Dial (`Hands-On` / `Balanced` / `Fast Prototype`), blocking defaults hold cards **Yellow** until approved (`approve_creative_assumption`).
 - **Collaborative Obsidian Brainstorm Expansion:** When helping expand a rough idea into a richer design, call `write_brainstorm_draft` to create/update `Brainstorm - <Topic>.md` inside the project's `.obsidian` vault with `[Proposed Default — Approve or Tweak]` callouts (never overwrite user-authored `.md` files).
 - **Reality Checks, Scope Parking & 2–3 Options:**
   - If an idea, Ghost node, or Layer 1 edit would cause a roadblock, **explain plainly why it won't work** and **propose 2–3 spirit-preserving alternatives** with pros, cons, and compromises.
@@ -40,5 +40,5 @@ When starting on a workspace with freeform Obsidian `.md` notes:
 
 1. Call `start_milestone_build({ checkpointId })` (validates zero Red/Ghost blockers, zero unverified upstream Checkpoints, zero unapproved `creativeAssumptions`, and zero unresolved cross-branch `"interaction"` edges).
 2. Keep `buildState` accurate (`"building"` pulsing blue $\rightarrow$ `"built"` with every owned product file in `files[]` plus `fileOwnership` symbol maps for shared files).
-3. When all cluster nodes are `"built"`, the Checkpoint enters `"ready_for_test"` (**warm gold spotlight**). **Pause immediately** for user verification, then call `verify_and_archive_checkpoint` after user sign-off (saves Git restore point `dr-roadmap/cp/<checkpointId>`).
+3. When all cluster nodes are `"built"`, the Checkpoint enters `"ready_for_test"` (**warm gold spotlight**) and reveals its 1-click **`✓ Verify & Archive`** UI button. **Pause immediately** for user verification—the user can click **`✓ Verify & Archive`** directly on the card or ask you to call `verify_and_archive_checkpoint` (which records a `verificationReceipt` and saves Git restore point `dr-roadmap/cp/<checkpointId>`).
 4. For plain-English bug/symptom reports, trace `technicalSpec.files[]` / `fileOwnership`, call `create_bug_patch_node` on `culpritNodeId`, patch using `get_handoff_packet`, or restore via `rollback_to_checkpoint` if needed.

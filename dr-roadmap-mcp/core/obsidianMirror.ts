@@ -265,11 +265,13 @@ function renderObsidianNodeMirror(
     lines.push("## Creative Assumptions ([Proposed Default — Approve or Tweak])");
     for (const item of node.creativeAssumptions ?? []) {
       const box = item.approved ? "x" : " ";
+      const tierTag =
+        (item.impact ?? "core") === "minor_reversible" ? "MINOR" : "CORE";
       const statusBadge = item.approved
         ? "✅ Approved by User"
         : "[Proposed Default — Approve or Tweak]";
       lines.push(
-        `- [${box}] **${item.summary}** (\`${item.id}\`) — *${statusBadge}*: ${item.proposedDefault}`
+        `- [${box}] **[${tierTag}] ${item.summary}** (\`${item.id}\`) — *${statusBadge}*: ${item.proposedDefault}`
       );
     }
     lines.push("");
@@ -323,6 +325,11 @@ function renderObsidianNodeMirror(
     );
     if (node.checkpointMeta.gitTagName) {
       lines.push(`- **Restore Point Tag:** \`${node.checkpointMeta.gitTagName}\``);
+    }
+    if (node.checkpointMeta.verificationReceipt) {
+      lines.push(
+        `- **Verification Receipt:** [${node.checkpointMeta.verificationReceipt.method}] ${node.checkpointMeta.verificationReceipt.commandOrNote}`
+      );
     }
     if (node.checkpointMeta.milestoneSummary) {
       lines.push(`- **Summary:** ${node.checkpointMeta.milestoneSummary}`);

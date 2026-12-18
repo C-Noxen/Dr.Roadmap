@@ -21,6 +21,22 @@ export type BuildState =
   | "ready_for_test"
   | "needs_retest";
 
+export type EnforcementMode = "strict_gate" | "quick_edit";
+
+export type PhaseMode = "planning" | "build_maintenance";
+
+export type ApprovalPolicy = "hands_on" | "balanced" | "fast_prototype";
+
+export type CreativeAssumptionImpact = "core" | "minor_reversible";
+
+export type VerificationMethod = "automated_test" | "manual_playtest";
+
+export interface VerificationReceipt {
+  method: VerificationMethod;
+  commandOrNote: string;
+  recordedAt: string;
+}
+
 export interface ProposedOption {
   id: string;
   title: string;
@@ -63,6 +79,8 @@ export interface CreativeAssumption {
   summary: string;
   /** AI-drafted `[Proposed Default — Approve or Tweak]` choice waiting on user sign-off. */
   proposedDefault: string;
+  /** Decision 14: `"core"` (mechanics, schemas, irreversible architecture) vs. `"minor_reversible"` (tuning constants, labels). */
+  impact?: CreativeAssumptionImpact;
   approved: boolean;
 }
 
@@ -126,6 +144,8 @@ export interface CheckpointMeta {
   archivedAt?: string;
   gitCommitHash?: string;
   gitTagName?: string;
+  /** Decision 13: Recorded test/sanity command or manual playtest verification receipt. */
+  verificationReceipt?: VerificationReceipt | null;
 }
 
 export interface NodePosition {
@@ -206,6 +226,12 @@ export interface RoadmapGraph {
   obsidianVaultRelPath?: string | null;
   /** Verified target platform constraints & hard engine rules (Decision 7). */
   platformConstraints?: PlatformConstraints | null;
+  /** Decision 11: Hard file-edit execution gate (`"strict_gate"`, default) vs. human-unlocked `"quick_edit"`. */
+  enforcementMode?: EnforcementMode;
+  /** Decision 12: Explicit `"planning"` phase vs. `"build_maintenance"` phase. */
+  phaseMode?: PhaseMode;
+  /** Decision 14: 3-stop project Strictness Dial (`"hands_on"` | `"balanced"` | `"fast_prototype"`). */
+  approvalPolicy?: ApprovalPolicy;
   nodes: RoadmapNode[];
   edges: RoadmapEdge[];
   positions: Record<string, NodePosition>;
@@ -259,7 +285,11 @@ export function normalizeGraphSchema(raw: RoadmapGraph): RoadmapGraph {
       symptomReport: n.symptomReport ?? null,
       systemGroup: n.systemGroup ?? null,
       creativeAssumptions: Array.isArray(n.creativeAssumptions)
-        ? n.creativeAssumptions
+        ? n.creativeAssumptions.map((ca) => ({
+            ...ca,
+            impact:
+              ca.impact === "minor_reversible" ? "minor_reversible" : "core",
+          }))
         : [],
     };
   });
@@ -281,12 +311,35 @@ export function normalizeGraphSchema(raw: RoadmapGraph): RoadmapGraph {
       }))
     : [];
 
+  const hasUnbuiltCommittedWork = nodes.some(
+    (n) =>
+      n.lifecycle === "committed" &&
+      n.nodeType !== "goal" &&
+      n.buildState !== "built" &&
+      !(n.nodeType === "checkpoint" && n.checkpointMeta?.userVerified)
+  );
+  const defaultPhaseMode: PhaseMode = hasUnbuiltCommittedWork
+    ? "build_maintenance"
+    : "planning";
+
   return {
     ...raw,
     obsidianVaultRelPath:
       raw.obsidianVaultRelPath !== undefined ? raw.obsidianVaultRelPath : null,
     platformConstraints:
       raw.platformConstraints !== undefined ? raw.platformConstraints : null,
+    enforcementMode:
+      raw.enforcementMode === "quick_edit" ? "quick_edit" : "strict_gate",
+    phaseMode:
+      raw.phaseMode === "planning" || raw.phaseMode === "build_maintenance"
+        ? raw.phaseMode
+        : defaultPhaseMode,
+    approvalPolicy:
+      raw.approvalPolicy === "hands_on" ||
+      raw.approvalPolicy === "balanced" ||
+      raw.approvalPolicy === "fast_prototype"
+        ? raw.approvalPolicy
+        : "balanced",
     nodes,
     edges,
     fieldNotes,
@@ -303,6 +356,9 @@ export function createEmptyGraph(
     projectGoal,
     obsidianVaultRelPath: null,
     platformConstraints: null,
+    enforcementMode: "strict_gate",
+    phaseMode: "planning",
+    approvalPolicy: "balanced",
     nodes: [],
     edges: [],
     positions: {},

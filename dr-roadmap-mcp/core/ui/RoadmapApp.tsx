@@ -3,7 +3,12 @@ import type {
   RoadmapHostBridge,
   RoadmapViewPayload,
 } from "../../bridge/hostBridge.js";
-import type { NodePosition, RoadmapEdge, RoadmapNode } from "../schema.js";
+import type {
+  ApprovalPolicy,
+  NodePosition,
+  RoadmapEdge,
+  RoadmapNode,
+} from "../schema.js";
 import { BriefingCard } from "./BriefingCard.js";
 import { FieldNotesDrawer } from "./FieldNotesDrawer.js";
 import { canTriggerCheckpointBuild, GraphCanvas } from "./GraphCanvas.js";
@@ -21,7 +26,8 @@ type ActivePopover =
   | "parking"
   | "constraints"
   | "linearity"
-  | "interaction";
+  | "interaction"
+  | "policy";
 
 export function RoadmapApp({ bridge }: RoadmapAppProps): React.ReactElement {
   const [payload, setPayload] = useState<RoadmapViewPayload | null>(null);
@@ -187,6 +193,24 @@ export function RoadmapApp({ bridge }: RoadmapAppProps): React.ReactElement {
     [bridge]
   );
 
+  const handleVerifyCheckpoint = useCallback(
+    async (
+      checkpointId: string,
+      checkpointTitle: string,
+      verificationNote?: string
+    ) => {
+      await bridge.verifyAndArchiveCheckpoint(
+        checkpointId,
+        undefined,
+        verificationNote
+      );
+      setBanner(
+        `Verified & archived "${checkpointTitle}" (saved receipt + Git restore point)!`
+      );
+    },
+    [bridge]
+  );
+
   const handleOpenFile = useCallback(
     async (filePath: string) => {
       const res = await bridge.openFileInEditor(filePath);
@@ -293,6 +317,15 @@ export function RoadmapApp({ bridge }: RoadmapAppProps): React.ReactElement {
     (fn) => fn.status === "open" && fn.flaggedForNextTurn
   ).length;
   const canChat = bridge.canSendChatMessage();
+  const enforcementMode = payload.graph.enforcementMode ?? "strict_gate";
+  const phaseMode = payload.graph.phaseMode ?? "build_maintenance";
+  const approvalPolicy = payload.graph.approvalPolicy ?? "balanced";
+  const policyLabel =
+    approvalPolicy === "hands_on"
+      ? "Hands-On"
+      : approvalPolicy === "fast_prototype"
+        ? "Fast Proto"
+        : "Balanced";
   const candidates = payload.candidateWorkspaces ?? [];
   const showWindowChooser =
     Boolean(payload.launchedWithoutWorkspaceArg) &&
@@ -328,6 +361,72 @@ export function RoadmapApp({ bridge }: RoadmapAppProps): React.ReactElement {
                 🛡 {pc.targetPlatform}
               </button>
             )}
+            <button
+              type="button"
+              className={`dr-btn small ${
+                enforcementMode === "strict_gate"
+                  ? "dr-gate-strict"
+                  : "dr-gate-quick"
+              }`}
+              title={
+                enforcementMode === "strict_gate"
+                  ? "Strict Gate ON (blocks unapproved code edits unless a card is 'building'). Click to unlock Quick Edit."
+                  : "Quick Edit UNLOCKED (ad-hoc code edits allowed). Click to lock Strict Gate back on."
+              }
+              onClick={async () => {
+                const nextMode =
+                  enforcementMode === "strict_gate"
+                    ? "quick_edit"
+                    : "strict_gate";
+                await bridge.setEnforcementMode(nextMode);
+                setBanner(
+                  nextMode === "quick_edit"
+                    ? "Unlocked Quick Edit mode — ad-hoc code edits allowed until you lock Strict Gate back on."
+                    : "Locked Strict Gate — code edits now require an approved 'building' card."
+                );
+              }}
+            >
+              {enforcementMode === "strict_gate"
+                ? "🔒 Gate: Strict"
+                : "🔓 Quick Edit"}
+            </button>
+            <button
+              type="button"
+              className={`dr-btn small ${
+                phaseMode === "planning"
+                  ? "dr-phase-planning"
+                  : "dr-phase-build"
+              }`}
+              title={
+                phaseMode === "planning"
+                  ? "Planning Phase (new feature ideas get staged on the visual Ghost lane). Click to switch to Build / Maintenance."
+                  : "Build / Maintenance Phase (active coding or side repo chores without forced graphing). Click to switch to Planning."
+              }
+              onClick={async () => {
+                const nextPhase =
+                  phaseMode === "planning"
+                    ? "build_maintenance"
+                    : "planning";
+                await bridge.setPhaseMode(nextPhase);
+                setBanner(
+                  nextPhase === "planning"
+                    ? "Switched to 🧭 Planning Phase — new feature discussions will be staged on the visual graph."
+                    : "Switched to ⚡ Build / Maintenance Phase — active coding & side chores without forced re-graphing."
+                );
+              }}
+            >
+              {phaseMode === "planning"
+                ? "🧭 Phase: Planning"
+                : "⚡ Phase: Build / Maint."}
+            </button>
+            <button
+              type="button"
+              className="dr-btn secondary small"
+              onClick={() => togglePopover("policy")}
+              title="3-Stop Creative Approval Strictness Dial (Hands-On / Balanced / Fast Prototype)"
+            >
+              ⚙ Policy: {policyLabel}
+            </button>
           </div>
           <span className="dr-workspace-label" title={payload.workspacePath}>
             {payload.workspacePath} •{" "}
@@ -788,6 +887,71 @@ export function RoadmapApp({ bridge }: RoadmapAppProps): React.ReactElement {
         </div>
       )}
 
+      {/* 3-STOP STRICTNESS POLICY POPOVER (DECISION 14) */}
+      {activePopover === "policy" && (
+        <div className="dr-popover">
+          <div className="dr-popover-header">
+            <strong>⚙ Creative Approval Strictness Dial</strong>
+            <button
+              type="button"
+              className="dr-icon-close"
+              onClick={() => setActivePopover("none")}
+            >
+              ✕
+            </button>
+          </div>
+          <p className="dr-muted">
+            Controls which AI-proposed creative defaults hold cards at Yellow and
+            block milestone builds (human-only setting):
+          </p>
+          <div className="dr-parking-list">
+            {(
+              [
+                {
+                  id: "hands_on" as ApprovalPolicy,
+                  title: "Hands-On (Block All Defaults)",
+                  desc: "Both CORE mechanics/architecture and MINOR reversible tuning numbers wait on your explicit approval.",
+                },
+                {
+                  id: "balanced" as ApprovalPolicy,
+                  title: "Balanced (Recommended Default)",
+                  desc: "CORE mechanics & architecture block builds until approved; MINOR reversible defaults log visibly on cards without blocking.",
+                },
+                {
+                  id: "fast_prototype" as ApprovalPolicy,
+                  title: "Fast Prototype (Log Only)",
+                  desc: "Logs every CORE & MINOR default visibly on cards for easy tweaking without blocking rapid throwaway experiments.",
+                },
+              ] as const
+            ).map((opt) => {
+              const isCurrent = approvalPolicy === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  className={`dr-workspace-item ${isCurrent ? "active" : ""}`}
+                  onClick={async () => {
+                    await bridge.setApprovalPolicy(opt.id);
+                    setActivePopover("none");
+                    setBanner(
+                      `Set project Strictness Policy -> ${opt.title.split(" (")[0]}.`
+                    );
+                  }}
+                >
+                  <div style={{ marginBottom: 3 }}>
+                    <strong>
+                      {isCurrent ? "✓ " : ""}
+                      {opt.title}
+                    </strong>
+                  </div>
+                  <div className="dr-muted">{opt.desc}</div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       {/* LINEARITY WARNING POPOVER */}
       {activePopover === "linearity" && payload.mvpAnalysis.linearityWarning && (
         <div className="dr-popover">
@@ -963,6 +1127,9 @@ export function RoadmapApp({ bridge }: RoadmapAppProps): React.ReactElement {
           onToggleCollapse={(cpId, next) => void handleToggleCollapse(cpId, next)}
           onQuickClearGhost={(id) => void handleQuickClearGhost(id)}
           onTriggerBuild={(cpId, title) => void handleTriggerBuild(cpId, title)}
+          onVerifyCheckpoint={(cpId, title) =>
+            void handleVerifyCheckpoint(cpId, title)
+          }
           autoArrangeTrigger={autoArrangeTrigger}
         />
 
@@ -1122,6 +1289,7 @@ export function RoadmapApp({ bridge }: RoadmapAppProps): React.ReactElement {
               );
             }}
             onTriggerBuild={handleTriggerBuild}
+            onVerifyCheckpoint={handleVerifyCheckpoint}
             onOpenFile={handleOpenFile}
             onRollbackCheckpoint={async (cpId) => {
               await bridge.rollbackToCheckpoint(cpId);

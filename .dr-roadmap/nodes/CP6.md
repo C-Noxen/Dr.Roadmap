@@ -18,6 +18,6 @@ End-to-end test of Obsidian onboarding, spotlights, symptom-to-patch editing, an
 - **Cluster Nodes:** `T6.1`, `T6.2`, `T6.3`, `PATCH-1`
 - **Acceptance Criteria:** Ready to launch and build a real project like the Dwarf Fortress mod.
 - **User Verified:** true
-- **Collapsed:** true
+- **Collapsed:** false
 - **Git Restore Point:** `dr-roadmap/cp/CP6` (1afdbedafe63fb6bd870956d85a180112f94db8e)
 - **Milestone Summary:** Step 2 + PATCH-1 & Step 2.1 fixes verified on 7-milestone JRPG Arena field test: Obsidian onboarding, platform constraints, spotlight highlights, live auto-sync + Jump locator, upstream checkpoint guard, and per-window chooser active.

@@ -6,6 +6,8 @@
  */
 
 import {
+  ApprovalPolicy,
+  CreativeAssumption,
   HandoffMode,
   HandoffPacket,
   RoadmapEdge,
@@ -53,6 +55,29 @@ export function isPrerequisiteEdge(edge: RoadmapEdge): boolean {
 }
 
 /**
+ * Decision 14: Determines whether an unapproved creative assumption blocks milestone execution
+ * under the project's active 3-stop Strictness Dial (`"hands_on"` | `"balanced"` | `"fast_prototype"`).
+ */
+export function isBlockingCreativeAssumption(
+  assumption: CreativeAssumption,
+  policy: ApprovalPolicy = "balanced"
+): boolean {
+  if (assumption.approved) return false;
+  if (policy === "fast_prototype") return false;
+  if (policy === "hands_on") return true;
+  return (assumption.impact ?? "core") === "core";
+}
+
+export function getBlockingCreativeAssumptions(
+  node: RoadmapNode,
+  policy: ApprovalPolicy = "balanced"
+): CreativeAssumption[] {
+  return (node.creativeAssumptions ?? []).filter((a) =>
+    isBlockingCreativeAssumption(a, policy)
+  );
+}
+
+/**
  * Pure eligibility check for the UI `▶ Build This Milestone` button on Checkpoint cards.
  * Mirrors `RoadmapStore.startMilestoneBuild` guards (Red/Ghost blockers, unverified upstream
  * checkpoints, unapproved creativeAssumptions, and unresolved cross-branch interaction lines).
@@ -77,6 +102,7 @@ export function canTriggerCheckpointBuild(
     ...node.checkpointMeta.clusterNodeIds,
     ...impact.allUpstream,
   ]);
+  const policy = graph.approvalPolicy ?? "balanced";
   for (const id of scopeIds) {
     const up = graph.nodes.find((x) => x.id === id);
     if (
@@ -84,7 +110,7 @@ export function canTriggerCheckpointBuild(
       up.lifecycle !== "archived" &&
       (up.lifecycle === "ghost" ||
         up.status === "red" ||
-        (up.creativeAssumptions ?? []).some((a) => !a.approved))
+        getBlockingCreativeAssumptions(up, policy).length > 0)
     ) {
       return false;
     }
@@ -514,8 +540,9 @@ export function getMvpAnalysis(graph: RoadmapGraph): MvpAnalysis {
   const awaitingUserTestIds: string[] = [];
   const unapprovedCreativeNodeIds: string[] = [];
 
+  const policy = graph.approvalPolicy ?? "balanced";
   for (const node of graph.nodes) {
-    if ((node.creativeAssumptions ?? []).some((a) => !a.approved)) {
+    if (getBlockingCreativeAssumptions(node, policy).length > 0) {
       unapprovedCreativeNodeIds.push(node.id);
     }
   }
@@ -724,8 +751,9 @@ export function buildHandoffPacket(
       : node.id
   ).map((cp) => cp.id);
 
+  const policy = graph.approvalPolicy ?? "balanced";
   const approvedCreativeRules = (node.creativeAssumptions ?? [])
-    .filter((a) => a.approved)
+    .filter((a) => a.approved || !isBlockingCreativeAssumption(a, policy))
     .map((a) => ({
       summary: a.summary,
       approvedChoice: a.proposedDefault,

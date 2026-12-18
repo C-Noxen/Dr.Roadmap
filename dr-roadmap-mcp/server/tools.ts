@@ -84,6 +84,7 @@ const CreativeAssumptionSchema = z.object({
   id: z.string(),
   summary: z.string(),
   proposedDefault: z.string(),
+  impact: z.enum(["core", "minor_reversible"]).optional(),
   approved: z.boolean().default(false),
 });
 
@@ -510,6 +511,7 @@ export function registerRoadmapToolsAndResources(
             id: z.string().optional(),
             summary: z.string(),
             proposedDefault: z.string(),
+            impact: z.enum(["core", "minor_reversible"]).optional(),
             approved: z.boolean().optional(),
           })
         ),
@@ -1030,17 +1032,21 @@ export function registerRoadmapToolsAndResources(
     }
   );
 
-  // 19. Verify and archive Checkpoint milestone (+ automatic Git restore point)
+  // 19. Verify and archive Checkpoint milestone (+ verification receipt & automatic Git restore point)
   server.registerTool(
     "verify_and_archive_checkpoint",
     {
       title: "Verify and Archive Checkpoint",
       description:
-        "Mark a Checkpoint verified by the user, move detailed working notes to .dr-roadmap/archive/, collapse the cluster, and save an automatic Git restore point.",
+        "Mark a Checkpoint verified by the user, record a test/playtest verificationReceipt, move detailed working notes to .dr-roadmap/archive/, collapse the cluster, and save an automatic Git restore point.",
       inputSchema: {
         workspacePath: z.string().optional(),
         checkpointId: z.string(),
-        milestoneSummary: z.string(),
+        milestoneSummary: z.string().optional(),
+        verificationMethod: z
+          .enum(["automated_test", "manual_playtest"])
+          .optional(),
+        verificationNote: z.string().optional(),
       },
       _meta: MODEL_AND_APP_META,
     },
@@ -1048,17 +1054,25 @@ export function registerRoadmapToolsAndResources(
       const { store, workspacePath } = await stateManager.getStore(
         args.workspacePath
       );
-      const { checkpoint, archivedFiles, gitTagName } =
-        await store.verifyAndArchiveCheckpoint(
-          args.checkpointId,
-          args.milestoneSummary
-        );
+      const {
+        checkpoint,
+        archivedFiles,
+        gitTagName,
+        verificationReceipt,
+      } = await store.verifyAndArchiveCheckpoint(
+        args.checkpointId,
+        args.milestoneSummary,
+        {
+          verificationMethod: args.verificationMethod,
+          verificationNote: args.verificationNote,
+        }
+      );
       const payload = await stateManager.buildPayload(workspacePath);
       return {
         content: [
           {
             type: "text",
-            text: `Verified & archived "${checkpoint.title}" (${archivedFiles.length} files moved to archive${
+            text: `Verified & archived "${checkpoint.title}" (${archivedFiles.length} files moved to archive, receipt: [${verificationReceipt.method}] ${verificationReceipt.commandOrNote}${
               gitTagName ? `, Git restore point saved at ${gitTagName}` : ""
             }) and collapsed cluster.`,
           },
@@ -1290,7 +1304,7 @@ export function registerRoadmapToolsAndResources(
     }
   );
 
-  // 23. App-only helper: persist dragged node coordinates immediately
+  // 26. App-only helper: persist dragged node coordinates immediately
   server.registerTool(
     "app_save_positions",
     {
@@ -1313,6 +1327,99 @@ export function registerRoadmapToolsAndResources(
       const payload = await stateManager.buildPayload(workspacePath);
       return {
         content: [{ type: "text", text: "Saved node positions." }],
+        structuredContent: payload,
+      };
+    }
+  );
+
+  // 27. App-only human security switch: toggle Strict Gate vs. Quick Edit (AI model cannot see or invoke this tool!)
+  server.registerTool(
+    "app_set_enforcement_mode",
+    {
+      title: "Set Execution Enforcement Gate Mode",
+      description:
+        "Human-only UI toggle switching enforcementMode between 'strict_gate' and 'quick_edit'.",
+      inputSchema: {
+        workspacePath: z.string().optional(),
+        enforcementMode: z.enum(["strict_gate", "quick_edit"]),
+      },
+      _meta: APP_ONLY_META,
+    },
+    async (args) => {
+      const { store, workspacePath } = await stateManager.getStore(
+        args.workspacePath
+      );
+      await store.setEnforcementMode(args.enforcementMode);
+      const payload = await stateManager.buildPayload(workspacePath);
+      return {
+        content: [
+          {
+            type: "text",
+            text: `Set enforcementMode -> ${args.enforcementMode}.`,
+          },
+        ],
+        structuredContent: payload,
+      };
+    }
+  );
+
+  // 28. Switch explicit project phase between 'planning' and 'build_maintenance' (Decision 12)
+  server.registerTool(
+    "set_phase_mode",
+    {
+      title: "Set Project Phase Mode",
+      description:
+        "Switch Dr. Roadmap's explicit phaseMode between 'planning' (stage new ideas on Ghost lane) and 'build_maintenance' (active coding or repo maintenance).",
+      inputSchema: {
+        workspacePath: z.string().optional(),
+        phaseMode: z.enum(["planning", "build_maintenance"]),
+      },
+      _meta: MODEL_AND_APP_META,
+    },
+    async (args) => {
+      const { store, workspacePath } = await stateManager.getStore(
+        args.workspacePath
+      );
+      await store.setPhaseMode(args.phaseMode);
+      const payload = await stateManager.buildPayload(workspacePath);
+      return {
+        content: [
+          {
+            type: "text",
+            text: `Switched phaseMode -> ${args.phaseMode.toUpperCase()}.\n${formatPayloadSummaryForModel(payload)}`,
+          },
+        ],
+        structuredContent: payload,
+      };
+    }
+  );
+
+  // 29. App-only human Strictness Dial: switch approvalPolicy between 'hands_on', 'balanced', and 'fast_prototype' (Decision 14)
+  server.registerTool(
+    "app_set_approval_policy",
+    {
+      title: "Set Creative Approval Strictness Policy",
+      description:
+        "Human-only UI Strictness Dial setting approvalPolicy ('hands_on' | 'balanced' | 'fast_prototype').",
+      inputSchema: {
+        workspacePath: z.string().optional(),
+        approvalPolicy: z.enum(["hands_on", "balanced", "fast_prototype"]),
+      },
+      _meta: APP_ONLY_META,
+    },
+    async (args) => {
+      const { store, workspacePath } = await stateManager.getStore(
+        args.workspacePath
+      );
+      await store.setApprovalPolicy(args.approvalPolicy);
+      const payload = await stateManager.buildPayload(workspacePath);
+      return {
+        content: [
+          {
+            type: "text",
+            text: `Set approvalPolicy -> ${args.approvalPolicy}.`,
+          },
+        ],
         structuredContent: payload,
       };
     }

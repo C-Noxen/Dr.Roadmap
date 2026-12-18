@@ -18,5 +18,5 @@ Final Step 1 interactive verification inside Antigravity Side Pane and Full-Page
 - **Cluster Nodes:** `T3.1`, `T3.2`
 - **Acceptance Criteria:** User tests clicking nodes, submitting/clearing a Ghost concept, confirming a Yellow flag, expanding/collapsing CP1 or CP2, and verifying crash/new-chat persistence.
 - **User Verified:** true
-- **Collapsed:** true
+- **Collapsed:** false
 - **Milestone Summary:** Step 1 complete & user-verified: interactive React Flow DAG canvas, Briefing Card drawer, Ghost concept intake, Yellow-flag confirmation, and crash/reboot persistence operational in Antigravity.

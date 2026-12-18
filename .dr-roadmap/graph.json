@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "projectName": "Dr. Roadmap — v0.3 (Converging Web & Field Notes)",
+  "projectName": "Dr. Roadmap — v0.4 (Enforced & Stress-Tested)",
   "projectGoal": "Build an interactive multi-branch converging DAG roadmap inside Antigravity with crash-safe disk persistence.",
   "nodes": [
     {
@@ -122,12 +122,12 @@
         ],
         "acceptanceCriteria": "Automated unit tests pass and sample .dr-roadmap/ graph reloads cleanly from disk.",
         "userVerified": true,
-        "collapsed": true,
+        "collapsed": false,
         "milestoneSummary": "Cluster 1 verified: portable schema, DAG cycle prevention, MVP reachability, and Windows-safe atomic storage + checkpoint archiving operational.",
         "archivedAt": "2026-12-07T09:04:02.395Z"
       },
       "createdAt": "2026-12-07T08:59:22.602Z",
-      "updatedAt": "2026-12-11T00:47:22.634Z",
+      "updatedAt": "2026-12-18T18:55:20.837Z",
       "buildState": "built",
       "symptomReport": null,
       "systemGroup": null,
@@ -229,12 +229,12 @@
         ],
         "acceptanceCriteria": "Side pane & full-page views render and round-trip an edit to .dr-roadmap/graph.json.",
         "userVerified": true,
-        "collapsed": true,
+        "collapsed": false,
         "milestoneSummary": "Cluster 2 verified: dr-roadmap_roadmap MCP server, 16 tools, aux_pane + global entrypoints, portable host bridge, and local plugin + Rules of Engagement skill active in Antigravity.",
         "archivedAt": "2026-12-07T09:21:50.604Z"
       },
       "createdAt": "2026-12-07T08:59:22.652Z",
-      "updatedAt": "2026-12-11T00:47:25.427Z",
+      "updatedAt": "2026-12-18T18:55:23.349Z",
       "buildState": "built",
       "symptomReport": null,
       "systemGroup": null,
@@ -362,12 +362,12 @@
         ],
         "acceptanceCriteria": "User tests clicking nodes, submitting/clearing a Ghost concept, confirming a Yellow flag, expanding/collapsing CP1 or CP2, and verifying crash/new-chat persistence.",
         "userVerified": true,
-        "collapsed": true,
+        "collapsed": false,
         "milestoneSummary": "Step 1 complete & user-verified: interactive React Flow DAG canvas, Briefing Card drawer, Ghost concept intake, Yellow-flag confirmation, and crash/reboot persistence operational in Antigravity.",
         "archivedAt": "2026-12-09T02:34:41.915Z"
       },
       "createdAt": "2026-12-07T08:59:22.706Z",
-      "updatedAt": "2026-12-11T00:47:28.058Z",
+      "updatedAt": "2026-12-18T18:55:25.919Z",
       "buildState": "built",
       "symptomReport": null,
       "systemGroup": null,
@@ -489,14 +489,14 @@
         ],
         "acceptanceCriteria": "Unit tests pass for patch ripple, Obsidian mirror, and Git snapshot/rollback.",
         "userVerified": true,
-        "collapsed": true,
+        "collapsed": false,
         "milestoneSummary": "Cluster 4 verified: buildState spotlights, Bug/Patch ripple, non-destructive Obsidian mirror, and background Git restore points operational.",
         "archivedAt": "2026-12-09T03:38:18.325Z",
         "gitCommitHash": "10c827fbfe7c3ae613381cce4d64d04d5a30c78f",
         "gitTagName": "dr-roadmap/cp/CP4"
       },
       "createdAt": "2026-12-09T03:16:41.647Z",
-      "updatedAt": "2026-12-09T03:38:18.325Z",
+      "updatedAt": "2026-12-18T18:55:41.998Z",
       "buildState": "built",
       "symptomReport": null,
       "systemGroup": null,
@@ -619,14 +619,14 @@
         ],
         "acceptanceCriteria": "MCP client/server protocol tests pass for all Step 2 tools.",
         "userVerified": true,
-        "collapsed": true,
+        "collapsed": false,
         "milestoneSummary": "Cluster 5 verified: all Step 2 MCP tools, workspace auto-detection, direct Antigravity file-open bridge, and upgraded dr-roadmap v0.2.0 skill active.",
         "archivedAt": "2026-12-09T03:51:43.223Z",
         "gitCommitHash": "efe248940b088de4a1b1b84916da53d22276145e",
         "gitTagName": "dr-roadmap/cp/CP5"
       },
       "createdAt": "2026-12-09T03:16:41.712Z",
-      "updatedAt": "2026-12-09T03:51:43.223Z",
+      "updatedAt": "2026-12-18T18:55:45.556Z",
       "buildState": "built",
       "symptomReport": null,
       "systemGroup": null,
@@ -754,14 +754,14 @@
         ],
         "acceptanceCriteria": "Ready to launch and build a real project like the Dwarf Fortress mod.",
         "userVerified": true,
-        "collapsed": true,
+        "collapsed": false,
         "milestoneSummary": "Step 2 + PATCH-1 & Step 2.1 fixes verified on 7-milestone JRPG Arena field test: Obsidian onboarding, platform constraints, spotlight highlights, live auto-sync + Jump locator, upstream checkpoint guard, and per-window chooser active.",
         "archivedAt": "2026-12-10T23:23:32.542Z",
         "gitCommitHash": "1afdbedafe63fb6bd870956d85a180112f94db8e",
         "gitTagName": "dr-roadmap/cp/CP6"
       },
       "createdAt": "2026-12-09T03:16:41.801Z",
-      "updatedAt": "2026-12-10T23:23:32.542Z",
+      "updatedAt": "2026-12-18T18:56:04.409Z",
       "buildState": "built",
       "symptomReport": null,
       "systemGroup": null,
@@ -921,7 +921,7 @@
         ],
         "acceptanceCriteria": "Unit tests pass for interaction lines, linearity checks, and creative assumption blocking.",
         "userVerified": true,
-        "collapsed": true,
+        "collapsed": false,
         "milestoneSummary": "Branch A verified: Multi-branch converging web ('goal' nodes, systemGroup lanes, dashed 'interaction' edges, anti-conga-line warning), [Proposed Default — Approve or Tweak] creative-liberty guardrails + build gates, and non-destructive Obsidian Brainstorm draft writer (16/16 tests passing).",
         "archivedAt": "2026-12-10T23:36:38.069Z",
         "gitCommitHash": "cc81bc5650e032bcc663b1cea27a5f110e3cb31b",
@@ -929,7 +929,7 @@
       },
       "symptomReport": null,
       "createdAt": "2026-12-10T23:23:37.870Z",
-      "updatedAt": "2026-12-10T23:36:38.069Z",
+      "updatedAt": "2026-12-18T18:56:21.412Z",
       "systemGroup": null,
       "creativeAssumptions": []
     },
@@ -1058,7 +1058,7 @@
         ],
         "acceptanceCriteria": "Unit tests confirm zero data leakage into tool folders and < 1 MiB payloads.",
         "userVerified": true,
-        "collapsed": true,
+        "collapsed": false,
         "milestoneSummary": "Branch B verified: Isolated per-project screenshot Field Notes (<Project>/.dr-roadmap/field-notes/), hard Tool-vs.-Project folder guard, dead-workspace auto-pruning, Obsidian Attachments/ + Field Notes.md mirror, non-interrupting updateModelContext next-prompt flagger, and 1-click promotion to Bug/Patch or Ghost cards (18/18 tests passing).",
         "archivedAt": "2026-12-10T23:52:28.213Z",
         "gitCommitHash": "02e7e0064d2714e960b0918acd34dbeb085a127c",
@@ -1066,7 +1066,7 @@
       },
       "symptomReport": null,
       "createdAt": "2026-12-10T23:23:38.160Z",
-      "updatedAt": "2026-12-10T23:52:28.213Z",
+      "updatedAt": "2026-12-18T18:56:28.156Z",
       "systemGroup": null,
       "creativeAssumptions": []
     },
@@ -1074,7 +1074,7 @@
       "id": "T9.1",
       "title": "Converging Web UI & Ctrl+V Field Notes Drawer",
       "nodeType": "task",
-      "lifecycle": "committed",
+      "lifecycle": "archived",
       "status": "green",
       "stage": "mvp",
       "buildState": "built",
@@ -1119,7 +1119,7 @@
       "checkpointMeta": null,
       "symptomReport": null,
       "createdAt": "2026-12-10T23:23:38.263Z",
-      "updatedAt": "2026-12-10T23:55:32.646Z",
+      "updatedAt": "2026-12-18T05:43:42.182Z",
       "systemGroup": null,
       "creativeAssumptions": []
     },
@@ -1127,7 +1127,7 @@
       "id": "T9.2",
       "title": "Dr. Roadmap Skill v0.3.0 (Multi-Branch & Flags)",
       "nodeType": "task",
-      "lifecycle": "committed",
+      "lifecycle": "archived",
       "status": "green",
       "stage": "mvp",
       "buildState": "built",
@@ -1165,7 +1165,7 @@
       "checkpointMeta": null,
       "symptomReport": null,
       "createdAt": "2026-12-10T23:23:38.378Z",
-      "updatedAt": "2026-12-10T23:57:51.472Z",
+      "updatedAt": "2026-12-18T05:43:42.182Z",
       "systemGroup": null,
       "creativeAssumptions": []
     },
@@ -1174,11 +1174,11 @@
       "title": "Final Convergence: Step 3 Complete",
       "nodeType": "checkpoint",
       "lifecycle": "committed",
-      "status": "yellow",
+      "status": "green",
       "stage": "mvp",
-      "buildState": "ready_for_test",
+      "buildState": "built",
       "plainSummary": "Branch A + Branch B converge into the unified multi-branch planner & screenshot notebook.",
-      "blockerReason": "Converges after Branch A and Branch B pass.",
+      "blockerReason": null,
       "blockingQuestion": null,
       "selectedOptionId": null,
       "suggestedResolution": null,
@@ -1192,24 +1192,499 @@
           "T9.2"
         ],
         "acceptanceCriteria": "End-to-end test of multi-branch roadmap, creative locks, and Ctrl+V flagged screenshot note.",
-        "userVerified": false,
-        "collapsed": false
+        "userVerified": true,
+        "collapsed": false,
+        "milestoneSummary": "Step 3 (v0.3.0) verified on multi-system FF8 Junction + FFX Sphere Grid field test and published to GitHub: multi-branch converging web, clickable cross-branch interaction lines, creative-liberty guardrails, Ctrl+V isolated screenshot Field Notes, and 20/20 automated tests passing.",
+        "archivedAt": "2026-12-18T05:43:42.182Z",
+        "gitCommitHash": "5dacdc11e4f8910c9a2f26ac1e8eca289d65f1f2",
+        "gitTagName": "dr-roadmap/cp/CP8_Final"
       },
       "symptomReport": null,
       "createdAt": "2026-12-10T23:23:38.493Z",
-      "updatedAt": "2026-12-10T23:57:51.472Z",
+      "updatedAt": "2026-12-18T18:56:36.510Z",
       "systemGroup": null,
       "creativeAssumptions": []
     },
     {
-      "id": "GOAL_v03",
-      "title": "Dr. Roadmap v0.3 — Converging Web & Field Notes",
+      "id": "T10.1",
+      "title": "Always-On Rules & Toggleable Hard Gate",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "buildState": "built",
+      "plainSummary": "Pin Rules of Engagement in always-on rules/AGENTS.md and enforce PreToolUse + Stop hooks with a UI-only Strict Gate / Quick Edit toolbar toggle (Decision 11).",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": "opt-b-toggle",
+      "suggestedResolution": null,
+      "proposedOptions": [
+        {
+          "id": "opt-b-toggle",
+          "title": "Option B + UI-Only Strict / Quick Edit Toggle",
+          "summary": "Always-on rules/AGENTS.md + PreToolUse/Stop hooks with UI-only Strict Gate / Quick Edit toolbar toggle.",
+          "pros": [
+            "Pinned rules every turn",
+            "Code-enforced PreToolUse + Stop sync",
+            "1-click human-only Quick Edit bypass"
+          ],
+          "cons": [
+            "Blocks direct file edits when no node is 'building' while Strict Gate is ON"
+          ],
+          "compromises": [
+            "Requires a couple extra seconds on tiny edits unless user clicks Quick Edit"
+          ]
+        }
+      ],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Always-on rules/AGENTS.md + root hooks.json & bin/hook_runner.mjs (PreInvocation, PreToolUse, Stop) + UI-only app_set_enforcement_mode toolbar toggle",
+        "interfaces": "EnforcementMode, app_set_enforcement_mode (app-only), evaluateHookPayload",
+        "files": [
+          "dr-roadmap-mcp/plugin-bundle/rules/AGENTS.md",
+          "dr-roadmap-mcp/plugin-bundle/hooks.json",
+          "dr-roadmap-mcp/plugin-bundle/bin/hook_runner.mjs",
+          "dr-roadmap-mcp/core/schema.ts",
+          "dr-roadmap-mcp/core/store.ts",
+          "dr-roadmap-mcp/server/tools.ts",
+          "dr-roadmap-mcp/server/workspaceState.ts",
+          "dr-roadmap-mcp/bridge/hostBridge.ts",
+          "dr-roadmap-mcp/bridge/mcpAppBridge.ts",
+          "dr-roadmap-mcp/core/ui/RoadmapApp.tsx",
+          "dr-roadmap-mcp/core/ui/roadmap.css"
+        ],
+        "fileOwnership": {
+          "\"dr-roadmap-mcp/core/schema.ts\"": [
+            "EnforcementMode"
+          ],
+          "\"dr-roadmap-mcp/core/store.ts\"": [
+            "setEnforcementMode"
+          ],
+          "\"dr-roadmap-mcp/core/ui/RoadmapApp.tsx\"": [
+            "Strict Gate / Quick Edit pill"
+          ],
+          "\"dr-roadmap-mcp/plugin-bundle/bin/hook_runner.mjs\"": [
+            "evaluateHookPayload"
+          ],
+          "\"dr-roadmap-mcp/server/tools.ts\"": [
+            "app_set_enforcement_mode"
+          ]
+        },
+        "sanityCheck": "PreToolUse blocks workspace edits when no node is 'building' in strict_gate and blocks .dr-roadmap/ tampering always"
+      },
+      "checkpointMeta": null,
+      "symptomReport": null,
+      "systemGroup": "Execution Enforcement",
+      "creativeAssumptions": [],
+      "createdAt": "2026-12-18T05:43:56.003Z",
+      "updatedAt": "2026-12-18T17:07:21.652Z"
+    },
+    {
+      "id": "T10.2",
+      "title": "Planning vs. Build/Maintenance Phase Mode",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "buildState": "built",
+      "plainSummary": "Explicit 'Planning' vs. 'Build / Maintenance' phase mode with auto-transitions at milestone start/archive and AI reminders if chat intent mismatches the switch (Decision 12).",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": "opt-b-phase-mode",
+      "suggestedResolution": null,
+      "proposedOptions": [
+        {
+          "id": "opt-b-phase-mode",
+          "title": "Option B — Explicit Planning vs. Build/Maintenance Mode",
+          "summary": "Explicit Planning vs. Build/Maintenance mode switch with auto-transitions and AI switch reminders.",
+          "pros": [
+            "Deterministic hook behavior",
+            "Auto-flips on milestone start & final checkpoint archive",
+            "AI nudges user immediately if forgotten"
+          ],
+          "cons": [
+            "Side chores right after archiving a final checkpoint trigger a 1-line switch reminder if still in Planning mode"
+          ],
+          "compromises": [
+            "Adds a small phase pill in the top toolbar alongside the Strict/Quick-Edit gate"
+          ]
+        }
+      ],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Explicit phaseMode ('planning' | 'build_maintenance') on RoadmapGraph with auto-transitions in startMilestoneBuild & verifyAndArchiveCheckpoint, set_phase_mode MCP tool, toolbar switch pill, and PreInvocation live context snapshot",
+        "interfaces": "PhaseMode, set_phase_mode, RoadmapHostBridge.setPhaseMode",
+        "files": [
+          "dr-roadmap-mcp/core/schema.ts",
+          "dr-roadmap-mcp/core/store.ts",
+          "dr-roadmap-mcp/server/tools.ts",
+          "dr-roadmap-mcp/core/ui/RoadmapApp.tsx",
+          "dr-roadmap-mcp/tests/step4_enforce.test.ts"
+        ],
+        "fileOwnership": {
+          "\"dr-roadmap-mcp/core/schema.ts\"": [
+            "PhaseMode"
+          ],
+          "\"dr-roadmap-mcp/core/store.ts\"": [
+            "setPhaseMode",
+            "startMilestoneBuild phaseMode transition",
+            "verifyAndArchiveCheckpoint phaseMode transition"
+          ],
+          "\"dr-roadmap-mcp/core/ui/RoadmapApp.tsx\"": [
+            "Planning vs. Build/Maint. pill"
+          ],
+          "\"dr-roadmap-mcp/server/tools.ts\"": [
+            "set_phase_mode"
+          ]
+        },
+        "sanityCheck": "22/22 automated tests passing across 8 suites including step4_enforce.test.ts"
+      },
+      "checkpointMeta": null,
+      "symptomReport": null,
+      "systemGroup": "Execution Enforcement",
+      "creativeAssumptions": [],
+      "createdAt": "2026-12-18T06:12:31.858Z",
+      "updatedAt": "2026-12-18T17:07:21.652Z"
+    },
+    {
+      "id": "T11.1",
+      "title": "UI Verify & Archive, Approval Gate & Test Receipt",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "buildState": "built",
+      "plainSummary": "1-click UI Verify & Archive button on Test-Ready Checkpoints, lightweight test/playtest verification receipts, and PreToolUse force_ask protection on AI-invoked approval tools in Strict mode (Decision 13).",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": "opt-a-verify-auth",
+      "suggestedResolution": null,
+      "proposedOptions": [
+        {
+          "id": "opt-a-verify-auth",
+          "title": "Option A — UI Button + Strict PreToolUse Prompt + Test Receipt",
+          "summary": "UI Verify & Archive button + PreToolUse force_ask on AI approvals + lightweight verificationReceipt.",
+          "pros": [
+            "Fixes missing UI Verify & Archive button from Test #1",
+            "Blocks silent AI self-approvals",
+            "Records test/playtest receipt alongside Git tag"
+          ],
+          "cons": [
+            "Requires 1 click on Antigravity permission prompt if user asks AI to approve via chat in Strict mode"
+          ],
+          "compromises": [
+            "Chat-driven AI approvals pop a 1-click Allow confirmation while Strict Gate is ON; UI clicks execute immediately"
+          ]
+        }
+      ],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "1-click UI Verify & Archive button on Test-Ready/Re-Test Checkpoints + CheckpointMeta.verificationReceipt + PreToolUse force_ask confirmation on AI-invoked approval tools when strict_gate is active",
+        "interfaces": "VerificationReceipt, RoadmapHostBridge.verifyAndArchiveCheckpoint",
+        "files": [
+          "dr-roadmap-mcp/core/schema.ts",
+          "dr-roadmap-mcp/core/store.ts",
+          "dr-roadmap-mcp/core/obsidianMirror.ts",
+          "dr-roadmap-mcp/server/tools.ts",
+          "dr-roadmap-mcp/bridge/hostBridge.ts",
+          "dr-roadmap-mcp/bridge/mcpAppBridge.ts",
+          "dr-roadmap-mcp/core/ui/RoadmapNodeCard.tsx",
+          "dr-roadmap-mcp/core/ui/GraphCanvas.tsx",
+          "dr-roadmap-mcp/core/ui/BriefingCard.tsx",
+          "dr-roadmap-mcp/core/ui/RoadmapApp.tsx",
+          "dr-roadmap-mcp/plugin-bundle/hooks.json",
+          "dr-roadmap-mcp/plugin-bundle/bin/hook_runner.mjs"
+        ],
+        "fileOwnership": {
+          "\"dr-roadmap-mcp/bridge/mcpAppBridge.ts\"": [
+            "verifyAndArchiveCheckpoint"
+          ],
+          "\"dr-roadmap-mcp/core/schema.ts\"": [
+            "VerificationReceipt",
+            "VerificationMethod"
+          ],
+          "\"dr-roadmap-mcp/core/store.ts\"": [
+            "verifyAndArchiveCheckpoint receipt"
+          ],
+          "\"dr-roadmap-mcp/core/ui/BriefingCard.tsx\"": [
+            "Verify & Archive button & receipt view"
+          ],
+          "\"dr-roadmap-mcp/core/ui/RoadmapNodeCard.tsx\"": [
+            "✓ Verify & Archive inline button"
+          ],
+          "\"dr-roadmap-mcp/plugin-bundle/bin/hook_runner.mjs\"": [
+            "extractApprovalToolName"
+          ]
+        },
+        "sanityCheck": "UI Verify & Archive button archives checkpoint with receipt; PreToolUse returns force_ask for AI-invoked approval tools in strict_gate mode"
+      },
+      "checkpointMeta": null,
+      "symptomReport": null,
+      "systemGroup": "Approval & Verification",
+      "creativeAssumptions": [],
+      "createdAt": "2026-12-18T06:35:46.393Z",
+      "updatedAt": "2026-12-18T17:44:12.403Z"
+    },
+    {
+      "id": "T11.2",
+      "title": "Two-Tier Defaults & 3-Stop Strictness Dial",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "buildState": "built",
+      "plainSummary": "Tag creativeAssumptions as 'core' vs. 'minor_reversible' paired with a 3-stop project Strictness Dial (Hands-On / Balanced / Fast Prototype) so minor defaults stay visible without causing approval fatigue (Decision 14).",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": "opt-a-risk-dial",
+      "suggestedResolution": null,
+      "proposedOptions": [
+        {
+          "id": "opt-a-risk-dial",
+          "title": "Option A — Two-Tier Defaults + 3-Stop Strictness Dial",
+          "summary": "Two-tier assumptions ('core' vs. 'minor_reversible') + 3-stop project Strictness Dial.",
+          "pros": [
+            "Eliminates click fatigue on minor tuning defaults",
+            "Keeps 100% visibility on every default chosen",
+            "Supports Hands-On, Balanced, and Fast Prototype modes"
+          ],
+          "cons": [
+            "Requires clear rules so AI never mislabels core architecture as minor_reversible"
+          ],
+          "compromises": [
+            "Adds a compact Policy selector and clear AGENTS.md classification rules for core vs. minor_reversible"
+          ]
+        }
+      ],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Two-tier CreativeAssumption.impact ('core' | 'minor_reversible') + 3-stop ApprovalPolicy ('hands_on' | 'balanced' | 'fast_prototype') + app-only app_set_approval_policy Strictness Dial UI",
+        "interfaces": "ApprovalPolicy, CreativeAssumptionImpact, isBlockingCreativeAssumption, app_set_approval_policy (app-only)",
+        "files": [
+          "dr-roadmap-mcp/core/schema.ts",
+          "dr-roadmap-mcp/core/dag.ts",
+          "dr-roadmap-mcp/core/store.ts",
+          "dr-roadmap-mcp/core/obsidianMirror.ts",
+          "dr-roadmap-mcp/server/tools.ts",
+          "dr-roadmap-mcp/server/workspaceState.ts",
+          "dr-roadmap-mcp/bridge/hostBridge.ts",
+          "dr-roadmap-mcp/bridge/mcpAppBridge.ts",
+          "dr-roadmap-mcp/core/ui/RoadmapNodeCard.tsx",
+          "dr-roadmap-mcp/core/ui/GraphCanvas.tsx",
+          "dr-roadmap-mcp/core/ui/BriefingCard.tsx",
+          "dr-roadmap-mcp/core/ui/RoadmapApp.tsx",
+          "dr-roadmap-mcp/tests/step4_approve.test.ts"
+        ],
+        "fileOwnership": {
+          "\"dr-roadmap-mcp/core/dag.ts\"": [
+            "isBlockingCreativeAssumption",
+            "getBlockingCreativeAssumptions"
+          ],
+          "\"dr-roadmap-mcp/core/schema.ts\"": [
+            "ApprovalPolicy",
+            "CreativeAssumptionImpact"
+          ],
+          "\"dr-roadmap-mcp/core/store.ts\"": [
+            "setApprovalPolicy"
+          ],
+          "\"dr-roadmap-mcp/core/ui/RoadmapApp.tsx\"": [
+            "⚙ Policy Strictness Dial popover"
+          ],
+          "\"dr-roadmap-mcp/server/tools.ts\"": [
+            "app_set_approval_policy"
+          ]
+        },
+        "sanityCheck": "24/24 automated tests passing across 9 suites including step4_approve.test.ts"
+      },
+      "checkpointMeta": null,
+      "symptomReport": null,
+      "systemGroup": "Approval & Verification",
+      "creativeAssumptions": [],
+      "createdAt": "2026-12-18T06:45:36.293Z",
+      "updatedAt": "2026-12-18T17:44:12.403Z"
+    },
+    {
+      "id": "CP9_Enforce",
+      "title": "Branch A Checkpoint: Hard Gate & Phase Mode",
+      "nodeType": "checkpoint",
+      "lifecycle": "committed",
+      "status": "green",
+      "stage": "mvp",
+      "buildState": "built",
+      "plainSummary": "Verify Always-On Rules, Toggleable Hard Execution Gate (Strict / Quick Edit), and Planning vs. Build/Maintenance phase mode.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": null,
+      "checkpointMeta": {
+        "clusterNodeIds": [
+          "T10.1",
+          "T10.2"
+        ],
+        "acceptanceCriteria": "Always-on rules/AGENTS.md active; PreToolUse blocks unapproved edits in Strict mode and allows in Quick Edit; Planning vs. Build/Maintenance phase switch auto-transitions cleanly.",
+        "userVerified": true,
+        "collapsed": false,
+        "milestoneSummary": "Branch A verified: Always-On rules/AGENTS.md active in <user_rules>, PreInvocation/PreToolUse/Stop lifecycle hooks live in Antigravity, UI-only Strict Gate / Quick Edit toggle active, and Planning vs. Build/Maintenance phase mode operational (22/22 tests passing).",
+        "archivedAt": "2026-12-18T17:07:21.652Z",
+        "gitCommitHash": "2bd59b17287802da9f227306650b51ed9ffeb781",
+        "gitTagName": "dr-roadmap/cp/CP9_Enforce"
+      },
+      "symptomReport": null,
+      "systemGroup": "Execution Enforcement",
+      "creativeAssumptions": [],
+      "createdAt": "2026-12-18T06:59:23.351Z",
+      "updatedAt": "2026-12-18T18:56:43.317Z"
+    },
+    {
+      "id": "CP9_Approve",
+      "title": "Branch B Checkpoint: UI Verify & Strictness Dial",
+      "nodeType": "checkpoint",
+      "lifecycle": "committed",
+      "status": "green",
+      "stage": "mvp",
+      "buildState": "built",
+      "plainSummary": "Verify 1-click UI Verify & Archive button, PreToolUse approval confirmation, test receipts, and 3-stop Strictness Dial.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": null,
+      "checkpointMeta": {
+        "clusterNodeIds": [
+          "T11.1",
+          "T11.2"
+        ],
+        "acceptanceCriteria": "1-click UI Verify & Archive button archives and saves test receipt; Strict Gate pops force_ask on AI-invoked approval tools; 3-stop Strictness Dial (Hands-On / Balanced / Fast Prototype) filters Core vs. Minor defaults cleanly.",
+        "userVerified": true,
+        "collapsed": false,
+        "milestoneSummary": "Verified Branch B Checkpoint: UI Verify & Strictness Dial: UI Verify & Archive, Approval Gate & Test Receipt, Two-Tier Defaults & 3-Stop Strictness Dial.",
+        "archivedAt": "2026-12-18T17:44:12.403Z",
+        "verificationReceipt": {
+          "method": "automated_test",
+          "commandOrNote": "UI Verify & Archive button archives checkpoint with receipt; PreToolUse returns force_ask for AI-invoked approval tools in strict_gate mode; 24/24 automated tests passing across 9 suites including step4_approve.test.ts",
+          "recordedAt": "2026-12-18T17:44:12.403Z"
+        },
+        "gitCommitHash": "67377dd75f9755f626e44d9148e02a5d2a94916d",
+        "gitTagName": "dr-roadmap/cp/CP9_Approve"
+      },
+      "symptomReport": null,
+      "systemGroup": "Approval & Verification",
+      "creativeAssumptions": [],
+      "createdAt": "2026-12-18T06:59:38.708Z",
+      "updatedAt": "2026-12-18T18:56:40.789Z"
+    },
+    {
+      "id": "T12.1",
+      "title": "Portability Guardrail & Curveball Stress Test",
+      "nodeType": "task",
+      "lifecycle": "archived",
+      "status": "green",
+      "stage": "mvp",
+      "buildState": "built",
+      "plainSummary": "Automated portability invariant test (asserting zero Antigravity/MCP imports inside core/ for a fast future standalone port) + full end-to-end Antigravity curveball stress test (requirement edit -> re-test ripple -> bug patch -> Git rollback).",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": {
+        "architecture": "Automated core/ portability invariant check (zero Antigravity/MCP imports) + full CLI hook subprocess & multi-branch curveball stress test (Layer 1 edit re-test ripple, Bug/Patch auto-expand, and byte-exact Git rollback) + v0.4.0 plugin/README release prep",
+        "interfaces": "step4_hardening.test.ts, dr-roadmap v0.4.0",
+        "files": [
+          "dr-roadmap-mcp/tests/step4_hardening.test.ts",
+          "dr-roadmap-mcp/tests/step3_final.test.ts",
+          "dr-roadmap-mcp/package.json",
+          "dr-roadmap-mcp/plugin-bundle/plugin.json",
+          "dr-roadmap-mcp/plugin-bundle/skills/dr-roadmap/SKILL.md",
+          "dr-roadmap-mcp/server/index.ts",
+          "dr-roadmap-mcp/bridge/mcpAppBridge.ts",
+          "README.md"
+        ],
+        "fileOwnership": {
+          "\"README.md\"": [
+            "v0.4.0 documentation"
+          ],
+          "\"dr-roadmap-mcp/plugin-bundle/plugin.json\"": [
+            "version 0.4.0"
+          ],
+          "\"dr-roadmap-mcp/plugin-bundle/skills/dr-roadmap/SKILL.md\"": [
+            "v0.4 workflow protocol"
+          ],
+          "\"dr-roadmap-mcp/tests/step4_hardening.test.ts\"": [
+            "portability check & curveball stress test"
+          ]
+        },
+        "sanityCheck": "26/26 automated tests passing across 10 suites; zero Antigravity/MCP imports in core/"
+      },
+      "checkpointMeta": null,
+      "symptomReport": null,
+      "systemGroup": "Final Verification",
+      "creativeAssumptions": [],
+      "createdAt": "2026-12-18T06:59:47.959Z",
+      "updatedAt": "2026-12-18T19:00:30.654Z"
+    },
+    {
+      "id": "CP10_Final",
+      "title": "Final Convergence: Step 4 Stress-Tested",
+      "nodeType": "checkpoint",
+      "lifecycle": "committed",
+      "status": "green",
+      "stage": "mvp",
+      "buildState": "built",
+      "plainSummary": "Final Step 4 convergence: prove enforced workflow, curveball recovery, and 100% core/ portability inside Antigravity.",
+      "blockerReason": null,
+      "blockingQuestion": null,
+      "selectedOptionId": null,
+      "suggestedResolution": null,
+      "proposedOptions": [],
+      "pendingEdit": null,
+      "queuedForReview": false,
+      "technicalSpec": null,
+      "checkpointMeta": {
+        "clusterNodeIds": [
+          "T12.1"
+        ],
+        "acceptanceCriteria": "All Step 4 hard gates, phase modes, 1-click UI Verify & Archive, 3-stop Strictness Dial, core/ portability check, and end-to-end curveball recovery tests pass inside Antigravity.",
+        "userVerified": true,
+        "collapsed": true,
+        "milestoneSummary": "Verified Final Convergence: Step 4 Stress-Tested: Portability Guardrail & Curveball Stress Test.",
+        "archivedAt": "2026-12-18T19:00:30.654Z",
+        "verificationReceipt": {
+          "method": "automated_test",
+          "commandOrNote": "26/26 automated tests passing across 10 suites; zero Antigravity/MCP imports in core/",
+          "recordedAt": "2026-12-18T19:00:30.654Z"
+        },
+        "gitCommitHash": "810a2543e50ede52942a44622dce89f1adc790fe",
+        "gitTagName": "dr-roadmap/cp/CP10_Final"
+      },
+      "symptomReport": null,
+      "systemGroup": "Final Verification",
+      "creativeAssumptions": [],
+      "createdAt": "2026-12-18T06:59:56.974Z",
+      "updatedAt": "2026-12-18T19:00:30.654Z"
+    },
+    {
+      "id": "GOAL_v1",
+      "title": "Dr. Roadmap v1.0 — Enforced & Portable Planner",
       "nodeType": "goal",
       "lifecycle": "committed",
       "status": "green",
       "stage": "mvp",
       "buildState": "not_built",
-      "plainSummary": "Multi-branch converging roadmap, creative-liberty guardrails, Obsidian brainstorm drafting, and per-project screenshot Field Notes ready for real multi-system builds.",
+      "plainSummary": "Hard-enforced human-in-the-loop governance, 1-click UI verification, 3-stop Strictness Dial, and 100% portable core ready for fast standalone porting whenever needed.",
       "blockerReason": null,
       "blockingQuestion": null,
       "selectedOptionId": null,
@@ -1222,8 +1697,8 @@
       "symptomReport": null,
       "systemGroup": "Final Product Goal",
       "creativeAssumptions": [],
-      "createdAt": "2026-12-10T23:57:56.674Z",
-      "updatedAt": "2026-12-10T23:57:56.674Z"
+      "createdAt": "2026-12-18T07:00:10.420Z",
+      "updatedAt": "2026-12-18T07:00:10.420Z"
     }
   ],
   "edges": [
@@ -1466,9 +1941,85 @@
       "resolutionSummary": "Both store state on disk and surface card/drawer flags read on the next prompt without firing unsolicited chat messages."
     },
     {
-      "id": "e-CP8_Final-GOAL_v03",
+      "id": "e-CP8_Final-T10.1",
       "source": "CP8_Final",
-      "target": "GOAL_v03",
+      "target": "T10.1",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-CP8_Final-T10.2",
+      "source": "CP8_Final",
+      "target": "T10.2",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-CP8_Final-T11.1",
+      "source": "CP8_Final",
+      "target": "T11.1",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "ix-T10.1-T11.1",
+      "source": "T10.1",
+      "target": "T11.1",
+      "edgeKind": "interaction",
+      "label": "⚡ Shared Strict Gate",
+      "interactionQuestion": "How does the Strict Gate / Quick Edit toggle affect AI-invoked approval tools?",
+      "resolved": true,
+      "resolutionSummary": "When Strict Gate is ON, PreToolUse triggers force_ask on AI-invoked approval tools while UI clicks run in 1 click; Quick Edit allows both immediately."
+    },
+    {
+      "id": "e-CP8_Final-T11.2",
+      "source": "CP8_Final",
+      "target": "T11.2",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T10.1-CP9_Enforce",
+      "source": "T10.1",
+      "target": "CP9_Enforce",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T10.2-CP9_Enforce",
+      "source": "T10.2",
+      "target": "CP9_Enforce",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T11.1-CP9_Approve",
+      "source": "T11.1",
+      "target": "CP9_Approve",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T11.2-CP9_Approve",
+      "source": "T11.2",
+      "target": "CP9_Approve",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-CP9_Enforce-T12.1",
+      "source": "CP9_Enforce",
+      "target": "T12.1",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-CP9_Approve-T12.1",
+      "source": "CP9_Approve",
+      "target": "T12.1",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-T12.1-CP10_Final",
+      "source": "T12.1",
+      "target": "CP10_Final",
+      "edgeKind": "prerequisite"
+    },
+    {
+      "id": "e-CP10_Final-GOAL_v1",
+      "source": "CP10_Final",
+      "target": "GOAL_v1",
       "edgeKind": "prerequisite"
     }
   ],
@@ -1487,132 +2038,189 @@
     },
     "CP1": {
       "x": 60,
-      "y": 130
+      "y": 406
     },
     "T2.1": {
-      "x": 680,
-      "y": 120
+      "x": 432,
+      "y": 84
     },
     "T2.2": {
-      "x": 680,
-      "y": 240
+      "x": 432,
+      "y": 224
     },
     "T2.3": {
-      "x": 680,
+      "x": 442,
       "y": 360
     },
     "CP2": {
       "x": 425,
-      "y": 130
+      "y": 510
     },
     "T3.1": {
-      "x": 640,
-      "y": 130
+      "x": 796,
+      "y": 120
     },
     "T3.2": {
-      "x": 640,
-      "y": 310
+      "x": 789,
+      "y": 274
     },
     "CP3": {
       "x": 790,
-      "y": 130
+      "y": 406
     },
     "T4.1": {
-      "x": 1155,
-      "y": 130
+      "x": 1158,
+      "y": -159
     },
     "T4.2": {
-      "x": 1520,
-      "y": 130
+      "x": 1504,
+      "y": -151
     },
     "T4.3": {
-      "x": 1885,
-      "y": 130
+      "x": 1501,
+      "y": 45
     },
     "CP4": {
       "x": 1155,
-      "y": 130
+      "y": 406
     },
     "T5.1": {
-      "x": 1520,
-      "y": 130
+      "x": 1145,
+      "y": 16
     },
     "T5.2": {
-      "x": 1885,
-      "y": 130
+      "x": 1181,
+      "y": 208
     },
     "T5.3": {
-      "x": 2250,
-      "y": 130
+      "x": 1497,
+      "y": 211
     },
     "CP5": {
       "x": 1520,
-      "y": 130
+      "y": 406
     },
     "T6.1": {
-      "x": 1885,
-      "y": 130
+      "x": 1833,
+      "y": -153
     },
     "T6.2": {
-      "x": 2250,
-      "y": 130
+      "x": 2146,
+      "y": -147
     },
     "T6.3": {
-      "x": 2615,
-      "y": 130
+      "x": 2162,
+      "y": 29
     },
     "CP6": {
-      "x": 1722,
-      "y": 331
+      "x": 1878,
+      "y": 253
     },
     "PATCH-1": {
-      "x": 2005,
-      "y": 280
+      "x": 1832,
+      "y": 32
     },
     "T7.1": {
       "x": 2240,
-      "y": 40
+      "y": 183
     },
     "T7.2": {
-      "x": 2240,
-      "y": 185
+      "x": 2230,
+      "y": 338
     },
     "CP7_Web": {
-      "x": 2560,
-      "y": 110
+      "x": 2243,
+      "y": 542
     },
     "T8.1": {
-      "x": 2240,
-      "y": 360
+      "x": 1885,
+      "y": 588
     },
     "T8.2": {
-      "x": 2240,
-      "y": 505
+      "x": 1849,
+      "y": 801
     },
     "CP7_Notes": {
-      "x": 2560,
-      "y": 430
+      "x": 2204,
+      "y": 821
     },
     "T9.1": {
-      "x": 2890,
-      "y": 190
+      "x": 2615,
+      "y": 130
     },
     "T9.2": {
-      "x": 2890,
-      "y": 350
+      "x": 2622,
+      "y": 288
     },
     "CP8_Final": {
-      "x": 3220,
-      "y": 270
+      "x": 2615,
+      "y": 406
     },
-    "GOAL_v03": {
-      "x": 3451,
-      "y": 49
+    "T10.1": {
+      "x": 2980,
+      "y": 130
+    },
+    "T10.2": {
+      "x": 2980,
+      "y": 314
+    },
+    "CP9_Enforce": {
+      "x": 3345,
+      "y": 222
+    },
+    "T11.1": {
+      "x": 2980,
+      "y": 498
+    },
+    "T11.2": {
+      "x": 2980,
+      "y": 682
+    },
+    "CP9_Approve": {
+      "x": 3345,
+      "y": 590
+    },
+    "T12.1": {
+      "x": 3710,
+      "y": 406
+    },
+    "CP10_Final": {
+      "x": 4075,
+      "y": 406
+    },
+    "GOAL_v1": {
+      "x": 4440,
+      "y": 406
     }
   },
-  "parkingLot": [],
-  "updatedAt": "2026-12-11T00:47:28.058Z",
+  "parkingLot": [
+    {
+      "id": "park-ghost-code-drift",
+      "title": "Direct Code-Edit Drift Sync (SHA-256)",
+      "description": "Detect direct source file edits (hand-edited by user or touched during Quick Edit mode) via SHA-256 hashes and reconcile/flag affected cards & downstream checkpoints.",
+      "reasonParked": "Parked intentionally while weighing solo-builder flexibility vs. enterprise file-audit reconciliation.",
+      "createdAt": "2026-12-18T06:22:01.657Z"
+    },
+    {
+      "id": "park-ghost-multi-agent-rev",
+      "title": "Parallel Agent Revision Checks & File Leases",
+      "description": "Add optimistic graphRevision checks and branch/file ownership leases so parallel subagents building separate branches never overwrite each other's updates.",
+      "reasonParked": "🚩 TRIGGER FLAG (Swarms / Multi-Agent): Bring this up immediately if the user starts working with /swarm, /teamwork, or parallel subagents.",
+      "createdAt": "2026-12-18T06:49:54.275Z"
+    },
+    {
+      "id": "park-ghost-second-host",
+      "title": "Second Host Adapter (Standalone Browser/CLI)",
+      "description": "Build standalone local HTTP/WebSocket host adapter (Option B) so Dr. Roadmap runs outside Antigravity (e.g. Claude Code, Cursor, Codex).",
+      "reasonParked": "🚩 TRIGGER FLAG (External Validation / Leaving Antigravity): Keep core/ 100% portable now; promote & build standalone browser host quickly whenever sharing with non-Antigravity users or switching IDEs.",
+      "createdAt": "2026-12-18T06:59:04.671Z"
+    }
+  ],
+  "updatedAt": "2026-12-18T19:00:31.339Z",
   "obsidianVaultRelPath": "Auto Building Roadmap Vers_0.01",
   "platformConstraints": null,
-  "fieldNotes": []
+  "fieldNotes": [],
+  "enforcementMode": "strict_gate",
+  "phaseMode": "planning",
+  "approvalPolicy": "balanced"
 }

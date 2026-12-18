@@ -1,9 +1,11 @@
 import { Handle, Position, type Node, type NodeProps } from "@xyflow/react";
 import React from "react";
-import type { RoadmapNode } from "../schema.js";
+import { getBlockingCreativeAssumptions } from "../dag.js";
+import type { ApprovalPolicy, RoadmapNode } from "../schema.js";
 
 export interface RoadmapCardData extends Record<string, unknown> {
   roadmapNode: RoadmapNode;
+  approvalPolicy: ApprovalPolicy;
   isMvpRequired: boolean;
   isSelected: boolean;
   canBuildMilestone: boolean;
@@ -12,6 +14,7 @@ export interface RoadmapCardData extends Record<string, unknown> {
   onToggleCollapse: (checkpointId: string, nextCollapsed: boolean) => void;
   onQuickClearGhost: (nodeId: string) => void;
   onTriggerBuild: (checkpointId: string, checkpointTitle: string) => void;
+  onVerifyCheckpoint: (checkpointId: string, checkpointTitle: string) => void;
   onOpenFieldNotes: (nodeId: string) => void;
 }
 
@@ -20,6 +23,7 @@ export type RoadmapFlowNode = Node<RoadmapCardData, "roadmapCard">;
 export function RoadmapNodeCard({ data }: NodeProps<RoadmapFlowNode>): React.ReactElement {
   const {
     roadmapNode: node,
+    approvalPolicy,
     isMvpRequired,
     isSelected,
     canBuildMilestone,
@@ -28,18 +32,27 @@ export function RoadmapNodeCard({ data }: NodeProps<RoadmapFlowNode>): React.Rea
     onToggleCollapse,
     onQuickClearGhost,
     onTriggerBuild,
+    onVerifyCheckpoint,
     onOpenFieldNotes,
   } = data;
 
   const isGhost = node.lifecycle === "ghost";
   const isArchived = node.lifecycle === "archived";
   const isCheckpoint = node.nodeType === "checkpoint" && node.checkpointMeta !== null;
+  const canVerifyMilestone =
+    isCheckpoint &&
+    !Boolean(node.checkpointMeta?.userVerified) &&
+    (node.buildState === "ready_for_test" || node.buildState === "needs_retest");
   const isPatch = node.nodeType === "patch";
   const isGoal = node.nodeType === "goal";
   const isCollapsed = Boolean(node.checkpointMeta?.collapsed);
-  const unapprovedCreativeCount = (node.creativeAssumptions ?? []).filter(
-    (a) => !a.approved
+  const blockingCreativeCount = getBlockingCreativeAssumptions(
+    node,
+    approvalPolicy
   ).length;
+  const nonBlockingUnapprovedCount =
+    (node.creativeAssumptions ?? []).filter((a) => !a.approved).length -
+    blockingCreativeCount;
 
   const statusClass = isGhost ? "status-ghost" : `status-${node.status}`;
 
@@ -156,12 +169,20 @@ export function RoadmapNodeCard({ data }: NodeProps<RoadmapFlowNode>): React.Rea
           {node.buildState === "needs_retest" && (
             <span className="dr-signal-pill test">↻ Re-Test</span>
           )}
-          {unapprovedCreativeCount > 0 && (
+          {blockingCreativeCount > 0 && (
             <span
               className="dr-signal-pill suggest"
-              title="AI proposed creative default(s) awaiting your approval or tweak"
+              title="Blocking creative default(s) awaiting your sign-off under active Strictness Policy"
             >
-              🎨 {unapprovedCreativeCount} Default?
+              🎨 {blockingCreativeCount} Default?
+            </span>
+          )}
+          {blockingCreativeCount === 0 && nonBlockingUnapprovedCount > 0 && (
+            <span
+              className="dr-signal-pill edit"
+              title="Minor reversible default(s) logged visibly (non-blocking under current Strictness Policy)"
+            >
+              🎨 {nonBlockingUnapprovedCount} Minor
             </span>
           )}
           {node.suggestedResolution && (
@@ -204,6 +225,19 @@ export function RoadmapNodeCard({ data }: NodeProps<RoadmapFlowNode>): React.Rea
               }}
             >
               ▶ Build
+            </button>
+          )}
+          {canVerifyMilestone && (
+            <button
+              type="button"
+              className="dr-inline-btn build"
+              title="Verify & archive this milestone, record receipt, and save Git restore point"
+              onClick={(e) => {
+                e.stopPropagation();
+                onVerifyCheckpoint(node.id, node.title);
+              }}
+            >
+              ✓ Verify &amp; Archive
             </button>
           )}
           {isCheckpoint && node.checkpointMeta && (

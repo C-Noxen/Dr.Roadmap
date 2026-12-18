@@ -139,13 +139,13 @@ describe("Step 3 Final Convergence (CP8_Final) — Converging Web UI Bundle, Bui
         "utf8"
       )
     ) as { version: string };
-    assert.equal(pluginJson.version, "0.3.0");
+    assert.match(pluginJson.version, /^0\.[34]\.0$/);
 
     const skillMd = await fs.readFile(
       path.join(pkgRoot, "plugin-bundle", "skills", "dr-roadmap", "SKILL.md"),
       "utf8"
     );
-    assert.match(skillMd, /v0\.3/);
+    assert.match(skillMd, /v0\.[34]/);
     assert.match(skillMd, /Flagged Field Notes for This Turn/);
     assert.match(skillMd, /\[Proposed Default — Approve or Tweak\]/);
     assert.match(skillMd, /upsert_interaction_edge/);

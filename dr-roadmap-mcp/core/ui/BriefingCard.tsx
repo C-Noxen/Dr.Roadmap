@@ -1,5 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { getDependencyImpact, isPrerequisiteEdge } from "../dag.js";
+import {
+  getDependencyImpact,
+  isBlockingCreativeAssumption,
+  isPrerequisiteEdge,
+} from "../dag.js";
 import type {
   BuildState,
   ProposedOption,
@@ -26,6 +30,11 @@ export interface BriefingCardProps {
   ) => Promise<void>;
   onDiscuss: (node: RoadmapNode, customQuestion?: string) => Promise<void>;
   onTriggerBuild: (checkpointId: string, checkpointTitle: string) => Promise<void>;
+  onVerifyCheckpoint: (
+    checkpointId: string,
+    checkpointTitle: string,
+    verificationNote?: string
+  ) => Promise<void>;
   onOpenFile: (filePath: string) => Promise<void>;
   onRollbackCheckpoint: (checkpointId: string) => Promise<void>;
   onSelectOption: (nodeId: string, optionId: string) => Promise<void>;
@@ -72,6 +81,7 @@ export function BriefingCard({
   onApproveCreativeAssumption,
   onDiscuss,
   onTriggerBuild,
+  onVerifyCheckpoint,
   onOpenFile,
   onRollbackCheckpoint,
   onSelectOption,
@@ -88,6 +98,7 @@ export function BriefingCard({
   const [quickAnswer, setQuickAnswer] = useState("");
   const [clearConfirmIds, setClearConfirmIds] = useState<string[] | null>(null);
   const [confirmingRollback, setConfirmingRollback] = useState(false);
+  const [verificationNoteDraft, setVerificationNoteDraft] = useState("");
   const [creativeDrafts, setCreativeDrafts] = useState<Record<string, string>>(
     {}
   );
@@ -100,6 +111,7 @@ export function BriefingCard({
     setQuickAnswer("");
     setClearConfirmIds(null);
     setConfirmingRollback(false);
+    setVerificationNoteDraft("");
     const nextDrafts: Record<string, string> = {};
     for (const item of node.creativeAssumptions ?? []) {
       nextDrafts[item.id] = item.proposedDefault;
@@ -120,6 +132,10 @@ export function BriefingCard({
 
   const isGhost = node.lifecycle === "ghost";
   const isCheckpoint = node.nodeType === "checkpoint" && node.checkpointMeta !== null;
+  const canVerifyMilestone =
+    isCheckpoint &&
+    !Boolean(node.checkpointMeta?.userVerified) &&
+    (node.buildState === "ready_for_test" || node.buildState === "needs_retest");
   const isPatch = node.nodeType === "patch";
   const isGoal = node.nodeType === "goal";
   const discussLabel = canSendChatMessage ? "Discuss with AI" : "Queue for AI Review";
@@ -216,6 +232,24 @@ export function BriefingCard({
               }
             >
               ▶ Build This Milestone
+            </button>
+          )}
+          {canVerifyMilestone && (
+            <button
+              type="button"
+              className="dr-btn success"
+              disabled={busy}
+              onClick={() =>
+                runGuarded(() =>
+                  onVerifyCheckpoint(
+                    node.id,
+                    node.title,
+                    verificationNoteDraft.trim() || undefined
+                  )
+                )
+              }
+            >
+              ✓ Verify &amp; Archive
             </button>
           )}
           <button
@@ -452,6 +486,27 @@ export function BriefingCard({
                   {node.checkpointMeta.milestoneSummary}
                 </p>
               )}
+              {node.checkpointMeta.verificationReceipt && (
+                <p className="dr-muted" style={{ marginTop: 4 }}>
+                  <strong>Verification Receipt:</strong>{" "}
+                  <code>{node.checkpointMeta.verificationReceipt.method}</code> —{" "}
+                  {node.checkpointMeta.verificationReceipt.commandOrNote}
+                </p>
+              )}
+              {canVerifyMilestone && (
+                <div style={{ marginTop: 8 }}>
+                  <label className="dr-chip-heading" htmlFor="cp-verify-note">
+                    Optional Playtest / Verification Note:
+                  </label>
+                  <input
+                    id="cp-verify-note"
+                    type="text"
+                    placeholder="e.g. Manual playtest passed (leave blank to use default test receipt)"
+                    value={verificationNoteDraft}
+                    onChange={(e) => setVerificationNoteDraft(e.target.value)}
+                  />
+                </div>
+              )}
               <div className="dr-chip-list" style={{ marginTop: 6 }}>
                 {node.checkpointMeta.clusterNodeIds.map((mId) => (
                   <button
@@ -519,31 +574,59 @@ export function BriefingCard({
         {(node.creativeAssumptions ?? []).length > 0 && (
           <section className="dr-bc-section">
             <h3 className="dr-bc-section-label">
-              Creative Guardrails ([Proposed Default — Approve or Tweak])
+              Creative Guardrails ([Proposed Default — Approve or Tweak] • Policy:{" "}
+              {(graph.approvalPolicy ?? "balanced").replace("_", " ").toUpperCase()})
             </h3>
             <p className="dr-muted">
-              AI-suggested creative defaults are held here until you approve or
-              tweak them—preventing silent AI creative liberties during builds.
+              AI-suggested defaults stay visible here so nothing is invented in
+              secret. <strong>CORE</strong> choices block builds in Balanced /
+              Hands-On mode; <strong>MINOR</strong> reversible tuning defaults
+              stay tweakable without blocking Balanced builds.
             </p>
             <div className="dr-options-stack">
               {(node.creativeAssumptions ?? []).map((item) => {
                 const draftVal = creativeDrafts[item.id] ?? item.proposedDefault;
                 const isModified =
                   draftVal.trim() !== item.proposedDefault.trim();
+                const isMinor = (item.impact ?? "core") === "minor_reversible";
+                const blocksNow = isBlockingCreativeAssumption(
+                  item,
+                  graph.approvalPolicy ?? "balanced"
+                );
                 return (
                   <div
                     key={item.id}
-                    className={`dr-option-card ${item.approved ? "selected" : "dr-creative-card"}`}
+                    className={`dr-option-card ${
+                      item.approved
+                        ? "selected"
+                        : blocksNow
+                          ? "dr-creative-card"
+                          : ""
+                    }`}
                   >
                     <div className="dr-option-top">
                       <strong>{item.summary}</strong>
-                      <span
-                        className={`dr-stage-pill ${item.approved ? "mvp" : "later"}`}
-                      >
-                        {item.approved
-                          ? "✓ APPROVED"
-                          : "PROPOSED DEFAULT"}
-                      </span>
+                      <div className="dr-row-actions">
+                        <span
+                          className={`dr-stage-pill ${isMinor ? "later" : "mvp"}`}
+                          title={
+                            isMinor
+                              ? "Minor reversible default (tuning number, label, styling)"
+                              : "Core mechanic, schema, or hard-to-reverse architectural choice"
+                          }
+                        >
+                          {isMinor ? "MINOR" : "CORE"}
+                        </span>
+                        <span
+                          className={`dr-stage-pill ${item.approved ? "mvp" : "later"}`}
+                        >
+                          {item.approved
+                            ? "✓ APPROVED"
+                            : blocksNow
+                              ? "BLOCKS BUILD"
+                              : "LOGGED DEFAULT"}
+                        </span>
+                      </div>
                     </div>
                     <input
                       type="text"

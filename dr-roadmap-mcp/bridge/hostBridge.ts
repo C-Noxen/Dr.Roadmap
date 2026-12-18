@@ -6,10 +6,13 @@
 
 import type { MvpAnalysis } from "../core/dag.js";
 import type {
+  ApprovalPolicy,
   CandidateWorkspace,
+  EnforcementMode,
   FieldNoteStatus,
   NodePosition,
   ObsidianScanResult,
+  PhaseMode,
   RoadmapGraph,
   RoadmapNode,
 } from "../core/schema.js";
@@ -95,6 +98,12 @@ export interface RoadmapHostBridge {
     checkpointId: string,
     checkpointTitle: string
   ): Promise<DiscussResult>;
+  /** 1-click UI `✓ Verify & Archive` on Test-Ready / Re-Test Checkpoints (Decision 13). */
+  verifyAndArchiveCheckpoint(
+    checkpointId: string,
+    milestoneSummary?: string,
+    verificationNote?: string
+  ): Promise<RoadmapViewPayload>;
   /** Plain-English Symptom / Bug Finder intake. */
   reportSymptomToAI(
     observedBehavior: string,
@@ -146,4 +155,10 @@ export interface RoadmapHostBridge {
     absPath: string;
     mimeType: string;
   }>;
+  /** Human-only UI toggle between `"strict_gate"` and `"quick_edit"` (Decision 11). */
+  setEnforcementMode(mode: EnforcementMode): Promise<RoadmapViewPayload>;
+  /** Switch explicit project phase between `"planning"` and `"build_maintenance"` (Decision 12). */
+  setPhaseMode(mode: PhaseMode): Promise<RoadmapViewPayload>;
+  /** Human-only 3-stop Strictness Dial (`"hands_on"` | `"balanced"` | `"fast_prototype"`) (Decision 14). */
+  setApprovalPolicy(policy: ApprovalPolicy): Promise<RoadmapViewPayload>;
 }

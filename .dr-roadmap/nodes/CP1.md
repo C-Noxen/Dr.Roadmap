@@ -18,5 +18,5 @@ Verify DAG cycle prevention, crash-safe file persistence, Ghost nodes, and archi
 - **Cluster Nodes:** `T1.1`, `T1.2`, `T1.3`
 - **Acceptance Criteria:** Automated unit tests pass and sample .dr-roadmap/ graph reloads cleanly from disk.
 - **User Verified:** true
-- **Collapsed:** true
+- **Collapsed:** false
 - **Milestone Summary:** Cluster 1 verified: portable schema, DAG cycle prevention, MVP reachability, and Windows-safe atomic storage + checkpoint archiving operational.

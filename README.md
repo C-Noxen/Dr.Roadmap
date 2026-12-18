@@ -1,10 +1,10 @@
-# Dr. Roadmap (`v0.3` Prototype)
+# Dr. Roadmap (`v0.4` Prototype)
 
 **An interactive, multi-branch converging DAG planner, human-in-the-loop governance layer, and crash-safe milestone builder for AI coding agents.**
 
-Built as a self-contained **MCP App** (`@modelcontextprotocol/sdk` + `@modelcontextprotocol/ext-apps`) and plugin for **Google Antigravity**, backed by a portable, zero-vendor-lock-in TypeScript core and non-destructive **Obsidian** vault mirroring.
+Built as a self-contained **MCP App** (`@modelcontextprotocol/sdk` + `@modelcontextprotocol/ext-apps`) and plugin for **Google Antigravity**, backed by deterministic lifecycle hooks (`hooks.json`), a portable zero-vendor-lock-in TypeScript core, and non-destructive **Obsidian** vault mirroring.
 
-> **Status:** `v0.3.0` personal prototype (20/20 automated unit & MCP integration tests passing). Shared for portfolio review and local evaluation — see [LICENSE](./LICENSE).
+> **Status:** `v0.4.0` personal prototype (26/26 automated unit, CLI hook, portability & MCP integration tests passing). Shared for portfolio review and local evaluation — see [LICENSE](./LICENSE).
 
 ---
 
@@ -39,16 +39,21 @@ AI coding agents are great at generating code from scratch, but once a project g
 - **Cross-Branch Tension Lines (`edgeKind: "interaction"`):** When two parallel branches mutually affect each other during design, they connect via clickable dashed `⚡` lines (`upsert_interaction_edge`) without causing false topological cycle errors or distorting Dagre layout ranks. Open interaction questions block milestone execution until resolved.
 - **Anti-Conga-Line Detector:** `checkGraphLinearityWarning` detects when a graph (`>= 4` nodes) degenerates into a single-file 1D chain and prompts proper multi-branch decomposition.
 
-### 4. Creative-Liberty Guardrails (`[Proposed Default — Approve or Tweak]`)
-- Whenever a rough concept leaves creative or domain blanks, AI-suggested defaults are recorded in `creativeAssumptions[]` rather than silently coded.
-- Any node carrying unapproved creative assumptions is automatically held at **Yellow** and blocked from `start_milestone_build` until the user approves or tweaks each choice in the Briefing Card checklist.
+### 4. Two-Tier Creative Guardrails (`CORE` vs. `MINOR`) & 3-Stop Strictness Dial
+- Whenever a rough concept leaves creative or domain blanks, AI-suggested defaults are recorded in `creativeAssumptions[]` (`[Proposed Default — Approve or Tweak]`) rather than silently coded—classified as **`core`** (mechanics, schemas, irreversible architecture) or **`minor_reversible`** (tuning constants, sample labels, styling).
+- A human-only (`visibility: ["app"]`) **`⚙ Policy`** Strictness Dial lets you choose between **`Hands-On`** (all defaults block), **`Balanced` *(default)*** (`core` defaults block at Yellow while `minor_reversible` defaults log visibly on cards without freezing builds), and **`Fast Prototype`** (log all defaults visibly without blocking rapid experiments).
 
-### 5. Spotlight Build Tracking, Git Restore Points & Symptom Triage
-- **Live Canvas Spotlights:** Active builds pulse cyan (`building`), while completed clusters awaiting human verification glow warm gold (`ready_for_test` / `needs_retest`), with a 1-click **`📍 Jump`** camera locator in the top bar.
-- **Context-Hygienic Handoff Packets & Archiving:** `verify_and_archive_checkpoint` collapses verified clusters into a single milestone summary card, archives working notes to `.dr-roadmap/archive/`, and tags a background Git restore point (`dr-roadmap/cp/<checkpointId>`) supporting 1-click product file rollback (`rollback_to_checkpoint`) while keeping the roadmap intact.
+### 5. Code-Enforced Lifecycle Hooks (`🔒 Gate: Strict` / `🔓 Quick Edit`) & Phase Switch
+- **Always-On Rules + Lifecycle Hooks (`rules/AGENTS.md` + `hooks.json`):** Rather than relying on prompt memory alone, `PreInvocation` injects live `Phase` / `Gate` / `Building` state at turn start, `PreToolUse` physically denies direct `.dr-roadmap/graph.json` tampering and blocks product code edits unless a card is actively `"building"` (or the human unlocks **`🔓 Quick Edit`** via a UI-only toolbar toggle), and `Stop` prompts roadmap state sync whenever product files changed during a turn.
+- **Protected Approvals (`force_ask`):** While `🔒 Gate: Strict` is ON, AI-invoked approval calls (`verify_and_archive_checkpoint`, `confirm_yellow_resolution`, `approve_creative_assumption`, `apply_reviewed_layer1_edit`) trigger Antigravity's native user confirmation prompt so an AI cannot silently self-approve, while human clicks inside the Dr. Roadmap UI execute immediately in 1 click.
+- **Explicit `🧭 Planning` vs. `⚡ Build / Maintenance` Phase Mode:** Auto-transitions to `⚡ Build / Maint.` when a milestone starts and back to `🧭 Planning` once the final active Checkpoint is archived, preventing skipped visual graphing at phase boundaries without nagging during side repo chores.
+
+### 6. Spotlight Build Tracking, 1-Click Verification Receipts & Git Restore Points
+- **Live Canvas Spotlights & 1-Click `✓ Verify & Archive`:** Active builds pulse cyan (`building`), while completed clusters awaiting human verification glow warm gold (`ready_for_test` / `needs_retest`) and surface a 1-click **`✓ Verify & Archive`** button directly on the Checkpoint card.
+- **Context-Hygienic Handoff Packets, Receipts & Rollback:** `verify_and_archive_checkpoint` records a structured `verificationReceipt` (`automated_test` or `manual_playtest`), collapses verified clusters into a single milestone summary card, archives working notes to `.dr-roadmap/archive/`, and tags a background Git restore point (`dr-roadmap/cp/<checkpointId>`) supporting byte-exact product file rollback (`rollback_to_checkpoint`) while keeping the roadmap intact.
 - **Plain-English Symptom / Bug Finder:** Users describe observed symptoms (not file names); `create_bug_patch_node` traces `technicalSpec.files[]` / `fileOwnership`, auto-expands any collapsed milestone, attaches a visible `🔧 Patch` card, and flags downstream checkpoints for re-testing.
 
-### 6. Non-Interrupting `Ctrl + V` Screenshot Field Notes & Obsidian Vault Mirror
+### 7. Non-Interrupting `Ctrl + V` Screenshot Field Notes & Obsidian Vault Mirror
 - **Per-Project Isolated Field Notes:** Paste `Win + Shift + S` screenshots with `Ctrl + V` directly into the Field Notes drawer. Images decode strictly to `<ProjectRoot>/.dr-roadmap/field-notes/*.png` (never bloating `graph.json` or MCP payloads with base64) and block accidental writes inside Dr. Roadmap's own tool directories.
 - **`🚩 Flag for Next AI Prompt`:** Uses MCP Apps `app.updateModelContext` + disk flags so jotting a bug note or screenshot mid-build never interrupts an active chat turn—the agent automatically reads flagged notes and screenshot files on your next prompt, with 1-click promotion to a `🔧 Bug/Patch` or `👻 Ghost` card.
 - **Non-Destructive Obsidian Mirror:** Syncs wiki-linked `Roadmap Index.md`, `Platform Constraints.md`, `Field Notes.md` (`Attachments/`), `Brainstorm - <Topic>.md` drafts, and `Nodes/<id>.md` inside the target project's `.obsidian` vault. Every generated file is guarded by `<!-- dr-roadmap-managed-mirror -->`; user-authored Markdown files are **never** modified or overwritten.
@@ -100,7 +105,7 @@ cd dr-roadmap-mcp
 npm install
 npm test
 ```
-`npm test` typechecks both the React UI and Node server, bundles the single-file `dist-ui/index.html` MCP App (`vite-plugin-singlefile`), compiles the server, and runs all **20 automated tests across 7 suites** (DAG cycle prevention, Yellow-flag & creative-assumption locks, collapsed arrow folding, Obsidian mirror safety, isolated screenshot Field Notes, Git checkpoint rollback, and full stdio MCP round-trips).
+`npm test` typechecks both the React UI and Node server, bundles the single-file `dist-ui/index.html` MCP App (`vite-plugin-singlefile`), compiles the server, and runs all **26 automated tests across 10 suites** (DAG cycle prevention, `core/` zero-lock-in portability enforcement, CLI lifecycle hook gates, 3-stop Strictness Dial, collapsed arrow folding, Obsidian mirror safety, isolated screenshot Field Notes, mid-flight requirement-edit ripples, Git checkpoint rollback, and full stdio MCP round-trips).
 
 ### Install as a Local Google Antigravity Plugin
 ```powershell
@@ -112,13 +117,13 @@ This installs `dr-roadmap` (`plugin.json`, `mcp_config.json`, generated `bin/mcp
 
 ---
 
-## Current Status & Known Quirks (`v0.3` Prototype)
+## Current Status & Parked Scope (`v0.4` Prototype)
 
-This started as a personal tool to keep complex multi-system builds organized, and it still has rough edges actively being iterated on:
+This started as a personal tool to keep complex multi-system builds organized, and intentionally parks three heavier features while field-testing `v0.4`:
 
-- **Agent Tool-Call Drift on Long Coding Streaks:** Because MCP tools are model-invoked, an LLM agent in the middle of a multi-file coding streak can occasionally forget to call `update_node_build_state` or re-pull `get_handoff_packet` unless nudged by the user. *Next step:* pair `SKILL.md` instructions with deterministic turn/lifecycle hooks and stronger server-side state prompts.
-- **Direct Code Edits Outside Dr. Roadmap (One-Way Today):** Opening owned files in the editor works in 1 click, and symptom reports trace owned `files[]` / `fileOwnership`, but automatic `SHA-256` drift detection when a human hand-edits code outside the roadmap is currently parked for a pre-release pass.
-- **UI Polish Deferred intentionally During Field Testing:** Completing a milestone verification (`verify_and_archive_checkpoint`) is currently triggered via chat confirmation rather than a dedicated button on the Checkpoint card while the core multi-branch workflow settles.
+- **Out-of-Band File-Hash Drift Reconciliation (Parked):** Inside Antigravity, `PreToolUse` and `Stop` hooks now gate unapproved edits and prompt roadmap syncs; automatic `SHA-256` file-hash reconciliation for external manual code edits (or edits made while `🔓 Quick Edit` was unlocked) is intentionally parked while weighing solo-builder flexibility vs. strict audit invalidation.
+- **Multi-Agent Swarm Concurrency Leases (Parked Until Needed):** `atomicWriteFile` protects single-agent crash safety; optimistic `graphRevision` counters and shared-file leases for simultaneous parallel subagents are parked with a trigger flag until multi-agent swarm workflows are needed.
+- **Standalone Browser Host (`Option B` — Parked, Portability Enforced in CI):** `core/` and `core/ui/` are continuously verified by an automated portability test to have zero `@modelcontextprotocol/*` or Antigravity imports, keeping a standalone `localhost` browser adapter a drop-in bridge swap whenever non-Antigravity hosting is needed.
 
 ---
 

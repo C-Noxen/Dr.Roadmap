@@ -1,0 +1,30 @@
+{
+  "dr-roadmap-governance": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "node ./bin/hook_runner.mjs",
+        "timeout": 10
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "write_file|edit_file|replace_file_content|multi_replace_file_content|run_command|call_mcp_tool|.*verify_and_archive_checkpoint.*|.*confirm_yellow_resolution.*|.*approve_creative_assumption.*|.*apply_reviewed_layer1_edit.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node ./bin/hook_runner.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "node ./bin/hook_runner.mjs",
+        "timeout": 10
+      }
+    ]
+  }
+}

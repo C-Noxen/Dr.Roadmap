@@ -40,7 +40,7 @@ export function createRoadmapMcpServer(options?: {
   const server = new McpServer(
     {
       name: "dr_roadmap",
-      version: "0.3.0",
+      version: "0.4.0",
     },
     {
       capabilities: {

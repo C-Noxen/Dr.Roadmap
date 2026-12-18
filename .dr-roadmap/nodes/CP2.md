@@ -18,5 +18,5 @@ Verify the Dr. Roadmap plugin opens inside Antigravity Side Pane & Full-Page tab
 - **Cluster Nodes:** `T2.1`, `T2.2`, `T2.3`
 - **Acceptance Criteria:** Side pane & full-page views render and round-trip an edit to .dr-roadmap/graph.json.
 - **User Verified:** true
-- **Collapsed:** true
+- **Collapsed:** false
 - **Milestone Summary:** Cluster 2 verified: dr-roadmap_roadmap MCP server, 16 tools, aux_pane + global entrypoints, portable host bridge, and local plugin + Rules of Engagement skill active in Antigravity.

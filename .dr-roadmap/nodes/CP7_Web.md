@@ -18,6 +18,6 @@ Verify parallel branches, dashed interaction edges, and creative assumption lock
 - **Cluster Nodes:** `T7.1`, `T7.2`
 - **Acceptance Criteria:** Unit tests pass for interaction lines, linearity checks, and creative assumption blocking.
 - **User Verified:** true
-- **Collapsed:** true
+- **Collapsed:** false
 - **Git Restore Point:** `dr-roadmap/cp/CP7_Web` (cc81bc5650e032bcc663b1cea27a5f110e3cb31b)
 - **Milestone Summary:** Branch A verified: Multi-branch converging web ('goal' nodes, systemGroup lanes, dashed 'interaction' edges, anti-conga-line warning), [Proposed Default — Approve or Tweak] creative-liberty guardrails + build gates, and non-destructive Obsidian Brainstorm draft writer (16/16 tests passing).
